@@ -5,12 +5,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 /**
- * 
+ * Tests for Command class
  */
 class CommandTest {
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.command.Command#Command(edu.ncsu.csc216.app_manager.model.command.Command.CommandValue, java.lang.String, edu.ncsu.csc216.app_manager.model.command.Command.Resolution, java.lang.String)}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.command.Command#Command(edu.ncsu.csc216.app_manager.model.command.Command.CommandValue, java.lang.String, edu.ncsu.csc216.app_manager.model.command.Command.Resolution, java.lang.String)}.
 	 */
 	@Test
 	public void testCommand() {
@@ -18,7 +19,8 @@ class CommandTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.command.Command#getCommand()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.command.Command#getCommand()}.
 	 */
 	@Test
 	public void testGetCommand() {
@@ -26,7 +28,8 @@ class CommandTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.command.Command#getReviewerId()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.command.Command#getReviewerId()}.
 	 */
 	@Test
 	public void testGetReviewerId() {
@@ -34,7 +37,8 @@ class CommandTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.command.Command#getResolution()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.command.Command#getResolution()}.
 	 */
 	@Test
 	public void testGetResolution() {
@@ -42,7 +46,8 @@ class CommandTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.command.Command#getNote()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.command.Command#getNote()}.
 	 */
 	@Test
 	public void testGetNote() {

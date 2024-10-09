@@ -5,12 +5,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 /**
- * 
+ * Tests for AppManager class
  */
 class AppManagerTest {
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#getInstance()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#getInstance()}.
 	 */
 	@Test
 	public void testGetInstance() {
@@ -18,7 +19,8 @@ class AppManagerTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#saveAppsToFile(java.lang.String)}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#saveAppsToFile(java.lang.String)}.
 	 */
 	@Test
 	public void testSaveAppsToFile() {
@@ -26,7 +28,8 @@ class AppManagerTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#loadAppsFromFile(java.lang.String)}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#loadAppsFromFile(java.lang.String)}.
 	 */
 	@Test
 	public void testLoadAppsFromFile() {
@@ -34,7 +37,8 @@ class AppManagerTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#createNewAppList()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#createNewAppList()}.
 	 */
 	@Test
 	public void testCreateNewAppList() {
@@ -42,7 +46,8 @@ class AppManagerTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#getAppListAsArray()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#getAppListAsArray()}.
 	 */
 	@Test
 	public void testGetAppListAsArray() {
@@ -50,7 +55,8 @@ class AppManagerTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#getAppListAsArrayByAppType(java.lang.String)}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#getAppListAsArrayByAppType(java.lang.String)}.
 	 */
 	@Test
 	public void testGetAppListAsArrayByAppType() {
@@ -58,7 +64,8 @@ class AppManagerTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#getAppById(int)}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#getAppById(int)}.
 	 */
 	@Test
 	public void testGetAppById() {
@@ -66,7 +73,8 @@ class AppManagerTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#executeCommand(int, edu.ncsu.csc216.app_manager.model.command.Command)}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#executeCommand(int, edu.ncsu.csc216.app_manager.model.command.Command)}.
 	 */
 	@Test
 	public void testExecuteCommand() {
@@ -74,7 +82,8 @@ class AppManagerTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#deleteAppById(int)}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#deleteAppById(int)}.
 	 */
 	@Test
 	public void testDeleteAppById() {
@@ -82,7 +91,8 @@ class AppManagerTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#addAppToList(edu.ncsu.csc216.app_manager.model.application.Application.AppType, java.lang.String, java.lang.String)}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#addAppToList(edu.ncsu.csc216.app_manager.model.application.Application.AppType, java.lang.String, java.lang.String)}.
 	 */
 	@Test
 	public void testAddAppToList() {

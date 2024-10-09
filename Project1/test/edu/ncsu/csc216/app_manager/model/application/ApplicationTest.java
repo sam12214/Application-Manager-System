@@ -5,12 +5,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 /**
- * 
+ * Tests for Application class and inner classes.
  */
 class ApplicationTest {
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#Application(int, edu.ncsu.csc216.app_manager.model.application.Application.AppType, java.lang.String, java.lang.String)}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#Application(int, edu.ncsu.csc216.app_manager.model.application.Application.AppType, java.lang.String, java.lang.String)}.
 	 */
 	@Test
 	public void testApplicationIntAppTypeStringString() {
@@ -18,7 +19,8 @@ class ApplicationTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#Application(int, java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, java.lang.String, java.util.ArrayList)}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#Application(int, java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, java.lang.String, java.util.ArrayList)}.
 	 */
 	@Test
 	public void testApplicationIntStringStringStringStringBooleanStringArrayListOfString() {
@@ -26,7 +28,8 @@ class ApplicationTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#getResolution()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#getResolution()}.
 	 */
 	@Test
 	public void testGetResolution() {
@@ -34,7 +37,8 @@ class ApplicationTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#getAppType()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#getAppType()}.
 	 */
 	@Test
 	public void testGetAppType() {
@@ -42,7 +46,8 @@ class ApplicationTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#getStateName()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#getStateName()}.
 	 */
 	@Test
 	public void testGetStateName() {
@@ -50,7 +55,8 @@ class ApplicationTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#getAppId()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#getAppId()}.
 	 */
 	@Test
 	public void testGetAppId() {
@@ -58,7 +64,8 @@ class ApplicationTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#getSummary()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#getSummary()}.
 	 */
 	@Test
 	public void testGetSummary() {
@@ -66,7 +73,8 @@ class ApplicationTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#getReviewer()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#getReviewer()}.
 	 */
 	@Test
 	public void testGetReviewer() {
@@ -74,7 +82,8 @@ class ApplicationTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#isProcessed()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#isProcessed()}.
 	 */
 	@Test
 	public void testIsProcessed() {
@@ -82,7 +91,8 @@ class ApplicationTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#getNotes()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#getNotes()}.
 	 */
 	@Test
 	public void testGetNotes() {
@@ -90,7 +100,8 @@ class ApplicationTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#getNotesString()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#getNotesString()}.
 	 */
 	@Test
 	public void testGetNotesString() {
@@ -98,7 +109,8 @@ class ApplicationTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#toString()}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#toString()}.
 	 */
 	@Test
 	public void testToString() {
@@ -106,7 +118,8 @@ class ApplicationTest {
 	}
 
 	/**
-	 * Test method for {@link edu.ncsu.csc216.app_manager.model.application.Application#update(edu.ncsu.csc216.app_manager.model.command.Command)}.
+	 * Test method for
+	 * {@link edu.ncsu.csc216.app_manager.model.application.Application#update(edu.ncsu.csc216.app_manager.model.command.Command)}.
 	 */
 	@Test
 	public void testUpdate() {
