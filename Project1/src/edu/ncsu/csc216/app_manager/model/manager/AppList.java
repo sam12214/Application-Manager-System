@@ -1,6 +1,7 @@
 package edu.ncsu.csc216.app_manager.model.manager;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import edu.ncsu.csc216.app_manager.model.application.Application;
 import edu.ncsu.csc216.app_manager.model.application.Application.AppType;
@@ -45,7 +46,7 @@ public class AppList {
 	 * 
 	 * @param apps
 	 */
-	public void addApps(ArrayList<Application> apps) {
+	public void addApps(List<Application> apps) {
 
 	}
 
