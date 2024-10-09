@@ -5,7 +5,17 @@ import java.util.ArrayList;
 import edu.ncsu.csc216.app_manager.model.command.Command;
 
 /**
+ * Represents and keeps track of information relating to applications. Holds
+ * information for application id, summary, reviewer, notes, resolution, state,
+ * application type, and whether is not to process paperwork. Provides
+ * functionality for setting and retrieving fields and representing applications
+ * and notes as Strings. Additionally allows clients to update applications with
+ * commands from Command class. Represents context class for the application
+ * manager's FSM. Holds AppState interface and all state concrete classes that
+ * implement AppState. Contains an enumeration representing the application
+ * type.
  * 
+ * @author Sam Brown
  */
 public class Application {
 
@@ -32,31 +42,31 @@ public class Application {
 
 	/** */
 	private ArrayList<String> notes;
-	
+
 	/** */
 	private String resolution;
-	
+
 	/** */
 	private String state;
-	
+
 	/** */
 	private final AppState reviewState;
-	
+
 	/** */
 	private final AppState interviewState;
-	
+
 	/** */
 	private final AppState refChkState;
-	
+
 	/** */
 	private final AppState offerState;
-	
+
 	/** */
 	private final AppState waitlistState;
-	
+
 	/** */
 	private final AppState closedState;
-	
+
 	/** */
 	private String appType;
 
@@ -108,15 +118,14 @@ public class Application {
 	 */
 	public Application(int id, String state, String appType, String summary, String reviewer, boolean confirmed,
 			String resolution, ArrayList<String> notes) {
-				this.reviewState = null;
-				this.interviewState = null;
-				this.refChkState = null;
-				this.offerState = null;
-				this.waitlistState = null;
-				this.closedState = null;
+		this.reviewState = null;
+		this.interviewState = null;
+		this.refChkState = null;
+		this.offerState = null;
+		this.waitlistState = null;
+		this.closedState = null;
 
 	}
-	
 
 	/**
 	 * @return the resolution
@@ -131,7 +140,7 @@ public class Application {
 	private void setResolution(String resolution) {
 		this.resolution = resolution;
 	}
-	
+
 	/**
 	 * @return the appType
 	 */
@@ -229,7 +238,7 @@ public class Application {
 	private void setNotes(ArrayList<String> notes) {
 		this.notes = notes;
 	}
-	
+
 	/**
 	 * 
 	 * @return
@@ -246,67 +255,75 @@ public class Application {
 		return "Application [appId=" + appId + ", summary=" + summary + ", reviewer=" + reviewer + ", processPaperwork="
 				+ processPaperwork + ", notes=" + notes + ", resolution=" + resolution + "]";
 	}
-	
+
 	/**
 	 * 
 	 * @param note
 	 */
 	private void addNote(String note) {
-		
+
 	}
-	
+
 	/**
 	 * 
 	 * @param command
 	 */
 	public void update(Command command) {
-		
+
 	}
-	
+
 	/**
-	 * class level
+	 * Represents the three possible Application types of new, old and hired.
+	 * Contained in Application class.
 	 */
-	public enum AppType { NEW, OLD, HIRED }
-	
+	public enum AppType {
+		NEW, OLD, HIRED
+	}
+
 	/**
-	 * Interface for states in the Application State Pattern.  All 
-	 * concrete application states must implement the AppState interface.
-	 * The AppState interface should be a private interface of the 
-	 * Application class.
+	 * Interface for states in the Application State Pattern. All concrete
+	 * application states must implement the AppState interface. The AppState
+	 * interface should be a private interface of the Application class.
 	 * 
-	 * @author Dr. Sarah Heckman (sarah_heckman@ncsu.edu) 
+	 * @author Dr. Sarah Heckman (sarah_heckman@ncsu.edu)
 	 * @author Dr. Chandrika Satyavolu (jsatyav@ncsu.edu)
 	 */
 	private interface AppState {
-		
+
 		/**
-		 * Update the Application based on the given Command.
-		 * An UnsupportedOperationException is thrown if the Command
-		 * is not a valid action for the given state.  
-		 * @param command Command describing the action that will update the Application's
-		 * state.
-		 * @throws UnsupportedOperationException if the Command is not a valid action
+		 * Update the Application based on the given Command. An
+		 * UnsupportedOperationException is thrown if the Command is not a valid action
 		 * for the given state.
+		 * 
+		 * @param command Command describing the action that will update the
+		 *                Application's state.
+		 * @throws UnsupportedOperationException if the Command is not a valid action
+		 *                                       for the given state.
 		 */
 		void updateState(Command command);
-		
+
 		/**
 		 * Returns the name of the current state as a String.
+		 * 
 		 * @return the name of the current state as a String.
 		 */
 		String getStateName();
 
 	}
-	
+
 	/**
+	 * Represents the review state of the application FSM. Update state and
+	 * retrieving state actions are specific to review state. Implements AppState
+	 * and is an inner private class of Application.
 	 * 
+	 * @author Sam Brown
 	 */
 	private class ReviewState implements AppState {
 
 		@Override
 		public void updateState(Command command) {
 			// TODO Auto-generated method stub
-			
+
 		}
 
 		@Override
@@ -314,18 +331,22 @@ public class Application {
 			// TODO Auto-generated method stub
 			return null;
 		}
-		
+
 	}
-	
+
 	/**
+	 * Represents the interview state of the application FSM. Update state and
+	 * retrieving state actions are specific to interview state. Implements AppState
+	 * and is an inner private class of Application.
 	 * 
+	 * @author Sam Brown
 	 */
 	private class InterviewState implements AppState {
 
 		@Override
 		public void updateState(Command command) {
 			// TODO Auto-generated method stub
-			
+
 		}
 
 		@Override
@@ -333,18 +354,22 @@ public class Application {
 			// TODO Auto-generated method stub
 			return null;
 		}
-		
+
 	}
-	
+
 	/**
+	 * Represents the reference check state of the application FSM. Update state and
+	 * retrieving state actions are specific to reference check state. Implements
+	 * AppState and is an inner private class of Application.
 	 * 
+	 * @author Sam Brown
 	 */
 	private class RefChkState implements AppState {
 
 		@Override
 		public void updateState(Command command) {
 			// TODO Auto-generated method stub
-			
+
 		}
 
 		@Override
@@ -352,18 +377,22 @@ public class Application {
 			// TODO Auto-generated method stub
 			return null;
 		}
-		
+
 	}
-	
+
 	/**
+	 * Represents the offer state of the application FSM. Update state and
+	 * retrieving state actions are specific to offer state. Implements AppState and
+	 * is an inner private class of Application.
 	 * 
+	 * @author Sam Brown
 	 */
 	private class OfferState implements AppState {
 
 		@Override
 		public void updateState(Command command) {
 			// TODO Auto-generated method stub
-			
+
 		}
 
 		@Override
@@ -371,18 +400,22 @@ public class Application {
 			// TODO Auto-generated method stub
 			return null;
 		}
-		
+
 	}
-	
+
 	/**
+	 * Represents the waitlist state of the application FSM. Update state and
+	 * retrieving state actions are specific to waitlist state. Implements AppState
+	 * and is an inner private class of Application.
 	 * 
+	 * @author Sam Brown
 	 */
 	private class WaitlistState implements AppState {
 
 		@Override
 		public void updateState(Command command) {
 			// TODO Auto-generated method stub
-			
+
 		}
 
 		@Override
@@ -390,18 +423,22 @@ public class Application {
 			// TODO Auto-generated method stub
 			return null;
 		}
-		
+
 	}
-	
+
 	/**
+	 * Represents the closed state of the application FSM. Update state and
+	 * retrieving state actions are specific to closed state. Implements AppState
+	 * and is an inner private class of Application.
 	 * 
+	 * @author Sam Brown
 	 */
 	private class ClosedState implements AppState {
 
 		@Override
 		public void updateState(Command command) {
 			// TODO Auto-generated method stub
-			
+
 		}
 
 		@Override
@@ -409,6 +446,6 @@ public class Application {
 			// TODO Auto-generated method stub
 			return null;
 		}
-		
+
 	}
 }
