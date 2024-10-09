@@ -1,6 +1,6 @@
 package edu.ncsu.csc216.app_manager.model.io;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import edu.ncsu.csc216.app_manager.model.application.Application;
 
@@ -17,7 +17,7 @@ public class AppWriter {
 	 * @param fileName
 	 * @param applications
 	 */
-	public static void writeAppsToFile(String fileName, ArrayList<Application> apps) {
+	public static void writeAppsToFile(String fileName, List<Application> apps) {
 
 	}
 }
