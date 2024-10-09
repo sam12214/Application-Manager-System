@@ -319,7 +319,7 @@ public class Application {
 	 * @author Sam Brown
 	 */
 	private class ReviewState implements AppState {
-
+		
 		@Override
 		public void updateState(Command command) {
 			// TODO Auto-generated method stub

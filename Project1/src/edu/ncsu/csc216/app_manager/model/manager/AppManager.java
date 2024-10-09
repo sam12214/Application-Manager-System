@@ -23,6 +23,13 @@ public class AppManager {
 
 	/**
 	 * 
+	 */
+	private AppManager() {
+		
+	}
+	
+	/**
+	 * 
 	 * @return
 	 */
 	public static AppManager getInstance() {

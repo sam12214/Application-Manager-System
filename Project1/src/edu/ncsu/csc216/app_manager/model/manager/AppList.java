@@ -24,6 +24,13 @@ public class AppList {
 
 	/**
 	 * 
+	 */
+	public AppList() {
+		
+	}
+	
+	/**
+	 * 
 	 * @param appType
 	 * @param summary
 	 * @param note
