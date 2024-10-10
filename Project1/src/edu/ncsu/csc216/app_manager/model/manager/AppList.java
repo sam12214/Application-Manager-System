@@ -40,7 +40,7 @@ public class AppList {
 	 * @param appType the type of the application
 	 * @param summary the summary of the application
 	 * @param note    notes for the application
-	 * @return TODO
+	 * @return integer representing the id of the application added
 	 * @throws IllegalArguementException if any fields for Application are invalid.
 	 */
 	public int addApp(AppType appType, String summary, String note) {
