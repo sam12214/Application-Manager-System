@@ -12,64 +12,80 @@ package edu.ncsu.csc216.app_manager.model.command;
  */
 public class Command {
 
-	/** */
+	/** Represents the review completed resolution */
 	public static final String R_REVCOMPLETED = "ReviewCompleted";
 
-	/** */
+	/** Represents the interview completed resolution */
 	public static final String R_INTCOMPLETED = "InterviewCompleted";
 
-	/** */
+	/** Represents the reference check completed resolution */
 	public static final String R_REFCHKCOMPLETED = "ReferenceCheckCompleted";
 
-	/** */
+	/** Represents the offer completed resolution */
 	public static final String R_OFFERCOMPLETED = "OfferCompleted";
 
-	/** */
+	/** the reviewer id for the reviewer that is assigned to an application */
 	private String reviewerId;
 
-	/** */
+	/** note for each user command decision */
 	private String note;
 
-	/** */
+	/** the command a user makes */
 	private CommandValue c;
 
-	/** */
+	/** the resolution of the application */
 	private Resolution resolution;
 
 	/**
-	 * TODO
+	 * Constructs a command object with information for the user command value, the
+	 * reviewer id, application resolution, and note. Not all fields need to have
+	 * information for all command values. If the CommandValue is null, reviewerID
+	 * is null when CommandValue is ACCEPT, resolution is null when CommandValue is
+	 * STANDBY or REJECT, or the note is null an IllegalArgumentException is thrown.
+	 * 
+	 * @param c          the CommandValue representing the users actions on the
+	 *                   application
+	 * @param reviewerID the id of the reviewer assigned to the application
+	 * @param r          the resolution of the application
+	 * @param note       the note for the application at the current state
+	 * @throws IllegalArgumentException with message "Invalid information" if any
+	 *                                  fields are invalid as specified above.
 	 */
-	public Command(CommandValue c, String reviewId, Resolution r, String note) {
+	public Command(CommandValue c, String reviewerId, Resolution r, String note) {
 
 	}
 
 	/**
+	 * Returns the CommandValue of the Command.
 	 *
-	 * @return
+	 * @return a CommandValue representing one of the four user commands
 	 */
 	public CommandValue getCommand() {
 		return c;
 	}
 
 	/**
+	 * Returns the reviewer id of the reviewer associated with the Command.
 	 * 
-	 * @return
+	 * @return String representing the reviewer id
 	 */
 	public String getReviewerId() {
 		return "";
 	}
 
 	/**
+	 * Returns the resolution of the application associated with the Command.
 	 * 
-	 * @return
+	 * @return a Resolution representing one of the four application resolutions
 	 */
 	public Resolution getResolution() {
 		return resolution;
 	}
 
 	/**
+	 * Returns the note of the Command
 	 * 
-	 * @return
+	 * @return String representing the note of the Command
 	 */
 	public String getNote() {
 		return "";

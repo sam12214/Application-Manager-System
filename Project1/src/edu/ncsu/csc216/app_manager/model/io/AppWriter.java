@@ -13,9 +13,14 @@ import edu.ncsu.csc216.app_manager.model.application.Application;
 public class AppWriter {
 
 	/**
+	 * Receives a list of applications to write to a specified file. Uses
+	 * Application.toString() to properly format writing. If there are any errors an
+	 * IllegalArgumentException is thrown.
 	 * 
-	 * @param fileName
-	 * @param applications
+	 * @param fileName     the specified file name for writing to
+	 * @param applications the list of applications to write
+	 * @throws IllegalArgumentException with message "Unable to save file" if an
+	 *                                  error occur
 	 */
 	public static void writeAppsToFile(String fileName, List<Application> apps) {
 
