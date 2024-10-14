@@ -52,7 +52,24 @@ public class Command {
 	 *                                  fields are invalid as specified above.
 	 */
 	public Command(CommandValue c, String reviewerId, Resolution r, String note) {
-
+		if (c == null) {
+			throw new IllegalArgumentException("Invalid information.");
+		}
+		if (note == null || note.equals("")) {
+			throw new IllegalArgumentException("Invalid information.");
+		}
+		if (reviewerId == null && c == CommandValue.ACCEPT) {
+			throw new IllegalArgumentException("Invalid information.");		
+		}
+		if ((c == CommandValue.STANDBY || c == CommandValue.REJECT) && r == null) {
+			throw new IllegalArgumentException("Invalid information.");
+		}
+		
+		this.c = c;
+		this.reviewerId = reviewerId;
+		this.resolution = r;
+		this.note = note;
+		
 	}
 
 	/**
@@ -70,7 +87,7 @@ public class Command {
 	 * @return String representing the reviewer id
 	 */
 	public String getReviewerId() {
-		return "";
+		return reviewerId;
 	}
 
 	/**
@@ -88,7 +105,7 @@ public class Command {
 	 * @return String representing the note of the Command
 	 */
 	public String getNote() {
-		return "";
+		return note;
 	}
 
 	/**

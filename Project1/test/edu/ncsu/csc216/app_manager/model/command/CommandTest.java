@@ -4,6 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
+import edu.ncsu.csc216.app_manager.model.command.Command.CommandValue;
+import edu.ncsu.csc216.app_manager.model.command.Command.Resolution;
+
 /**
  * Tests for Command class
  */
@@ -15,7 +18,37 @@ class CommandTest {
 	 */
 	@Test
 	public void testCommand() {
-		fail("Not yet implemented");
+		Command c = new Command(CommandValue.ACCEPT, "1", Resolution.REVCOMPLETED, "note 1");
+
+		assertEquals(CommandValue.ACCEPT, c.getCommand());
+		assertEquals("1", c.getReviewerId());
+		assertEquals(Resolution.REVCOMPLETED, c.getResolution());
+		assertEquals("note 1", c.getNote());
+
+		Exception e1 = assertThrows(IllegalArgumentException.class,
+				() -> new Command(null, "1", Resolution.REVCOMPLETED, "note 1"));
+		assertEquals("Invalid information.", e1.getMessage());
+
+		Exception e2 = assertThrows(IllegalArgumentException.class,
+				() -> new Command(CommandValue.ACCEPT, "1", Resolution.REVCOMPLETED, null));
+		assertEquals("Invalid information.", e2.getMessage());
+
+		Exception e3 = assertThrows(IllegalArgumentException.class,
+				() -> new Command(CommandValue.ACCEPT, "1", Resolution.REVCOMPLETED, ""));
+		assertEquals("Invalid information.", e3.getMessage());
+
+		Exception e4 = assertThrows(IllegalArgumentException.class,
+				() -> new Command(CommandValue.ACCEPT, null, Resolution.REVCOMPLETED, "note 1"));
+		assertEquals("Invalid information.", e4.getMessage());
+
+		Exception e5 = assertThrows(IllegalArgumentException.class,
+				() -> new Command(CommandValue.STANDBY, "1", null, "note 1"));
+		assertEquals("Invalid information.", e5.getMessage());
+
+		Exception e6 = assertThrows(IllegalArgumentException.class,
+				() -> new Command(CommandValue.REJECT, "1", null, "note 1"));
+		assertEquals("Invalid information.", e6.getMessage());
+
 	}
 
 	/**
@@ -24,7 +57,11 @@ class CommandTest {
 	 */
 	@Test
 	public void testGetCommand() {
-		fail("Not yet implemented");
+		Command c = new Command(CommandValue.STANDBY, null, Resolution.REVCOMPLETED, "note 1");
+
+		CommandValue command = c.getCommand();
+
+		assertEquals(CommandValue.STANDBY, command);
 	}
 
 	/**
@@ -33,7 +70,11 @@ class CommandTest {
 	 */
 	@Test
 	public void testGetReviewerId() {
-		fail("Not yet implemented");
+		Command c = new Command(CommandValue.ACCEPT, "1", null, "note 1");
+
+		String id = c.getReviewerId();
+
+		assertEquals("1", id);
 	}
 
 	/**
@@ -42,7 +83,11 @@ class CommandTest {
 	 */
 	@Test
 	public void testGetResolution() {
-		fail("Not yet implemented");
+		Command c = new Command(CommandValue.REOPEN, null, null, "note 1");
+
+		Resolution r = c.getResolution();
+
+		assertNull(r);
 	}
 
 	/**
@@ -51,7 +96,11 @@ class CommandTest {
 	 */
 	@Test
 	public void testGetNote() {
-		fail("Not yet implemented");
+		Command c = new Command(CommandValue.STANDBY, null, Resolution.REVCOMPLETED, "note 1");
+
+		String note = c.getNote();
+
+		assertEquals("note 1", note);
 	}
 
 }
