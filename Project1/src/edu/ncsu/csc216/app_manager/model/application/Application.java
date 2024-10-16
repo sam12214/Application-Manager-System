@@ -3,18 +3,21 @@ package edu.ncsu.csc216.app_manager.model.application;
 import java.util.ArrayList;
 
 import edu.ncsu.csc216.app_manager.model.command.Command;
+import edu.ncsu.csc216.app_manager.model.command.Command.CommandValue;
 import edu.ncsu.csc216.app_manager.model.command.Command.Resolution;
+
+//TODO: update throws in state concrete classes for IAE
 
 /**
  * Represents and keeps track of information relating to applications. Holds
  * information for application id, summary, reviewer, notes, resolution, state,
- * application type, and whether is not to process paperwork. Provides
- * functionality for setting and retrieving fields and representing applications
- * and notes as Strings. Additionally allows clients to update applications with
- * commands from Command class. Represents context class for the application
- * manager's FSM. Holds AppState interface and all state concrete classes that
- * implement AppState. Contains an enumeration representing the application
- * type.
+ * application type, and whether paperwork required is processed or not.
+ * Provides functionality for setting and retrieving fields and representing
+ * applications and notes as Strings. Additionally allows clients to update
+ * applications with commands from Command class. Represents context class for
+ * the application manager's FSM. Holds AppState interface and all state
+ * concrete classes that implement AppState. Contains an enumeration
+ * representing the application type.
  * 
  * @author Sam Brown
  */
@@ -38,7 +41,7 @@ public class Application {
 	/** the reviewer of the application */
 	private String reviewer;
 
-	/** whether or not to process paperwork for the application */
+	/** whether or not paperwork required is processed */
 	private boolean processPaperwork;
 
 	/** the notes for an application */
@@ -51,22 +54,22 @@ public class Application {
 	private AppState state;
 
 	/** represents the review state */
-	private final AppState reviewState;
+	private final AppState reviewState = new ReviewState();
 
 	/** represents the interview state */
-	private final AppState interviewState;
+	private final AppState interviewState = new InterviewState();
 
 	/** represents the reference check state */
-	private final AppState refChkState;
+	private final AppState refChkState = new RefChkState();
 
 	/** represents the offer state */
-	private final AppState offerState;
+	private final AppState offerState = new OfferState();
 
 	/** represents the wait list state */
-	private final AppState waitlistState;
+	private final AppState waitlistState = new WaitlistState();
 
 	/** represents the closed state */
-	private final AppState closedState;
+	private final AppState closedState = new ClosedState();
 
 	/** the type of the application */
 	private AppType appType;
@@ -103,12 +106,19 @@ public class Application {
 	 *                                  created." if any fields are invalid.
 	 */
 	public Application(int id, AppType appType, String summary, String note) {
-		this.reviewState = null;
-		this.interviewState = null;
-		this.refChkState = null;
-		this.offerState = null;
-		this.waitlistState = null;
-		this.closedState = null;
+		if (appType == null) {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
+
+		setAppId(id);
+		setSummary(summary);
+		addNote(note);
+
+		this.state = reviewState;
+		this.appType = appType;
+		this.reviewer = null;
+		this.processPaperwork = false;
+		this.resolution = null;
 
 	}
 
@@ -132,13 +142,43 @@ public class Application {
 	 */
 	public Application(int id, String state, String appType, String summary, String reviewer, boolean confirmed,
 			String resolution, ArrayList<String> notes) {
-		this.reviewState = null;
-		this.interviewState = null;
-		this.refChkState = null;
-		this.offerState = null;
-		this.waitlistState = null;
-		this.closedState = null;
+		setState(state);
+		setAppType(appType);
 
+		if (this.state instanceof InterviewState || this.state instanceof RefChkState
+				|| this.state instanceof OfferState) {
+			if (this.appType == AppType.NEW) {
+				throw new IllegalArgumentException("Application cannot be created.");
+			}
+		}
+
+		if (this.state instanceof WaitlistState || this.state instanceof ClosedState) {
+			if (resolution == null || resolution.equals("")) {
+				throw new IllegalArgumentException("Application cannot be created.");
+			}
+		}
+
+		setResolution(resolution);
+
+		if (this.state instanceof InterviewState || this.state instanceof RefChkState
+				|| this.state instanceof OfferState) {
+			if (reviewer == null) {
+				throw new IllegalArgumentException("Application cannot be created.");
+			}
+		} else if (this.state instanceof ReviewState) {
+			if (reviewer != null) {
+				throw new IllegalArgumentException("Application cannot be created.");
+			}
+		}
+
+		setReviewer(reviewer);
+
+		/** TODO: error checking */
+		setProcessPaperwork(confirmed);
+
+		setAppId(id);
+		setSummary(summary);
+		setNotes(notes);
 	}
 
 	/**
@@ -147,20 +187,42 @@ public class Application {
 	 * @return String representing the resolution of the application
 	 */
 	public String getResolution() {
-		return resolution.toString();
+		if (resolution == Resolution.INTCOMPLETED) {
+			return Command.R_INTCOMPLETED;
+		} else if (resolution == Resolution.OFFERCOMPLETED) {
+			return Command.R_OFFERCOMPLETED;
+		} else if (resolution == Resolution.REFCHKCOMPLETED) {
+			return Command.R_REFCHKCOMPLETED;
+		} else if (resolution == Resolution.REVCOMPLETED) {
+			return Command.R_REVCOMPLETED;
+		}
+
+		return null;
 	}
 
 	/**
 	 * Sets the resolution of the application. Throws an IllegalArgumentException if
-	 * null when the state of the application is closed or waitlisted or if empty.
+	 * invalid (not null, ReviewCompleted, InterviewCompleted,
+	 * ReferenceCheckCompleted, or OfferCompleted).
 	 * 
 	 * @param resolution the resolution to set application to
 	 * @throws IllegalArgumentException with message "Application cannot be
-	 *                                  created." if resolution is null for closed
-	 *                                  or waitlisted states or if empty.
+	 *                                  created." if invalid
 	 */
 	private void setResolution(String resolution) {
-
+		if (resolution == null) {
+			this.resolution = null;
+		} else if (resolution.equals(Command.R_REVCOMPLETED)) {
+			this.resolution = Resolution.REVCOMPLETED;
+		} else if (resolution.equals(Command.R_REFCHKCOMPLETED)) {
+			this.resolution = Resolution.REFCHKCOMPLETED;
+		} else if (resolution.equals(Command.R_OFFERCOMPLETED)) {
+			this.resolution = Resolution.OFFERCOMPLETED;
+		} else if (resolution.equals(Command.R_INTCOMPLETED)) {
+			this.resolution = Resolution.INTCOMPLETED;
+		} else {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
 	}
 
 	/**
@@ -169,18 +231,36 @@ public class Application {
 	 * @return String representing the application's type
 	 */
 	public String getAppType() {
-		return appType.toString();
+		if (appType == AppType.HIRED) {
+			return A_HIRED;
+		} else if (appType == AppType.NEW) {
+			return A_NEW;
+		} else {
+			return A_OLD;
+		}
 	}
 
 	/**
 	 * Sets the application's type. Throws an IllegalArgumentException if input is
-	 * null or empty.
+	 * null or empty or invalid (not New or Old).
 	 * 
 	 * @param appType the type to set the application to
 	 * @throws IllegalArgumentException with message "Application cannot be
-	 *                                  created." if input is null or empty
+	 *                                  created." if input is null or empty or
+	 *                                  invalid
 	 */
 	private void setAppType(String appType) {
+		if (appType == null || appType.equals("")) {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
+
+		if (appType.equals(A_NEW)) {
+			this.appType = AppType.NEW;
+		} else if (appType.equals(A_OLD)) {
+			this.appType = AppType.OLD;
+		} else {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
 	}
 
 	/**
@@ -189,18 +269,39 @@ public class Application {
 	 * @return String that represents the name of the state of the application
 	 */
 	public String getStateName() {
-		return state.toString();
+		return state.getStateName();
 	}
 
 	/**
 	 * Sets the application's state. Throws an IllegalArgumentException if input is
-	 * empty or null.
+	 * empty or null or invalid (not Review, Interview, Waitlist, RefCheck, Offer,
+	 * or Closed).
 	 * 
 	 * @param state the state to set the application to
 	 * @throws IllegalArgumentException with message "Application cannot be
-	 *                                  created." if input is empty or null
+	 *                                  created." if input is empty or null or
+	 *                                  invalid
 	 */
 	private void setState(String state) {
+		if (state == null || state.equals("")) {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
+
+		if (state.equals(REVIEW_NAME)) {
+			this.state = reviewState;
+		} else if (state.equals(INTERVIEW_NAME)) {
+			this.state = interviewState;
+		} else if (state.equals(WAITLIST_NAME)) {
+			this.state = waitlistState;
+		} else if (state.equals(REFCHK_NAME)) {
+			this.state = refChkState;
+		} else if (state.equals(OFFER_NAME)) {
+			this.state = offerState;
+		} else if (state.equals(CLOSED_NAME)) {
+			this.state = closedState;
+		} else {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
 	}
 
 	/**
@@ -213,14 +314,18 @@ public class Application {
 	}
 
 	/**
-	 * Sets the application id for an application. If null or less than 1 an
+	 * Sets the application id for an application. If less than 1 an
 	 * IllegalArgumentException is thrown.
 	 * 
 	 * @param appId the id of the application to set
 	 * @throws IllegalArgumentException with message "Application cannot be
-	 *                                  created." if input is null or less than 1
+	 *                                  created." if input is less than 1
 	 */
 	private void setAppId(int appId) {
+		if (appId < 1) {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
+
 		this.appId = appId;
 	}
 
@@ -242,6 +347,10 @@ public class Application {
 	 *                                  created." if input is null or empty
 	 */
 	private void setSummary(String summary) {
+		if (summary == null || summary.equals("")) {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
+
 		this.summary = summary;
 	}
 
@@ -263,6 +372,10 @@ public class Application {
 	 *                                  created." if input is empty
 	 */
 	private void setReviewer(String reviewer) {
+		if (reviewer.equals("")) {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
+
 		this.reviewer = reviewer;
 	}
 
@@ -302,14 +415,18 @@ public class Application {
 
 	/**
 	 * Sets the list of notes for an application. Throw an IllegalArgumentException
-	 * if input is null or if any notes are null or empty.
+	 * if input is null or there is less than one note.
 	 * 
 	 * @param notes the list of notes to set for an application
 	 * @throws IllegalArgumentException with message "Application cannot be
-	 *                                  created." if input is null or if any notes
-	 *                                  are null or empty
+	 *                                  created." if input is null or there is less
+	 *                                  than one note
 	 */
 	private void setNotes(ArrayList<String> notes) {
+		if (notes == null || notes.size() < 1) {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
+
 		this.notes = notes;
 	}
 
@@ -320,7 +437,13 @@ public class Application {
 	 * @return a String representation of an application's notes
 	 */
 	public String getNotesString() {
-		return "";
+		String notesString = "";
+
+		for (int i = 0; i < notes.size(); i++) {
+			notesString += "-" + notes.get(i) + "\n";
+		}
+
+		return notesString;
 	}
 
 	/**
@@ -332,8 +455,9 @@ public class Application {
 	 */
 	@Override
 	public String toString() {
-		return "Application [appId=" + appId + ", summary=" + summary + ", reviewer=" + reviewer + ", processPaperwork="
-				+ processPaperwork + ", notes=" + notes + ", resolution=" + resolution + "]";
+
+		return "*" + getAppId() + "," + getStateName() + "," + getAppType() + "," + getSummary() + "," + getReviewer()
+				+ "," + isProcessed() + "," + getResolution() + "\n" + getNotesString();
 	}
 
 	/**
@@ -345,7 +469,15 @@ public class Application {
 	 * @throws IllegalArgumentException if note is empty of null
 	 */
 	private void addNote(String note) {
+		if (note == null || note.equals("")) {
+			throw new IllegalArgumentException();
+		}
 
+		if (notes == null) {
+			notes = new ArrayList<String>();
+		}
+
+		notes.add("[" + getStateName() + "] " + note);
 	}
 
 	/**
@@ -362,7 +494,7 @@ public class Application {
 	 *                                       for the current state
 	 */
 	public void update(Command command) {
-
+		state.updateState(command);
 	}
 
 	/**
@@ -425,8 +557,22 @@ public class Application {
 		 */
 		@Override
 		public void updateState(Command command) {
-			// TODO Auto-generated method stub
+			CommandValue c = command.getCommand();
 
+			if (c == CommandValue.ACCEPT) {
+				setReviewer(command.getReviewerId());
+				state = interviewState;
+			} else if (c == CommandValue.REJECT) {
+				setResolution(Command.R_REVCOMPLETED);
+				state = closedState;
+			} else if (c == CommandValue.STANDBY) {
+				setResolution(Command.R_REVCOMPLETED);
+				state = waitlistState;
+			} else {
+				throw new UnsupportedOperationException();
+			}
+
+			addNote(command.getNote());
 		}
 
 		/**
@@ -436,8 +582,7 @@ public class Application {
 		 */
 		@Override
 		public String getStateName() {
-			// TODO Auto-generated method stub
-			return null;
+			return REVIEW_NAME;
 		}
 
 	}
@@ -453,8 +598,9 @@ public class Application {
 
 		/**
 		 * Update the Application based on the given Command depending on specific
-		 * abilities of an application in interview state. An UnsupportedOperationException
-		 * is thrown if the Command is not a valid action for the interview state.
+		 * abilities of an application in interview state. An
+		 * UnsupportedOperationException is thrown if the Command is not a valid action
+		 * for the interview state.
 		 * 
 		 * @param command Command describing the action that will update the
 		 *                Application's state.
@@ -463,10 +609,30 @@ public class Application {
 		 */
 		@Override
 		public void updateState(Command command) {
-			// TODO Auto-generated method stub
+			CommandValue c = command.getCommand();
+			String reviewer = command.getReviewerId();
 
+			if (c == CommandValue.ACCEPT) {
+				if(reviewer != null) {
+					setReviewer(reviewer);
+				}
+				state = refChkState;
+			} else if (c == CommandValue.REJECT) {
+				setResolution(Command.R_INTCOMPLETED);
+				state = closedState;
+			} else if (c == CommandValue.STANDBY) {
+				if(reviewer != null) {
+					setReviewer(reviewer);
+				}
+				setResolution(Command.R_INTCOMPLETED);
+				state = waitlistState;
+			} else {
+				throw new UnsupportedOperationException();
+			}
+			
+			addNote(command.getNote());
 		}
-		
+
 		/**
 		 * Returns the name of interview state as a String.
 		 * 
@@ -474,8 +640,7 @@ public class Application {
 		 */
 		@Override
 		public String getStateName() {
-			// TODO Auto-generated method stub
-			return null;
+			return INTERVIEW_NAME;
 		}
 
 	}
@@ -491,8 +656,9 @@ public class Application {
 
 		/**
 		 * Update the Application based on the given Command depending on specific
-		 * abilities of an application in reference check state. An UnsupportedOperationException
-		 * is thrown if the Command is not a valid action for the reference check state.
+		 * abilities of an application in reference check state. An
+		 * UnsupportedOperationException is thrown if the Command is not a valid action
+		 * for the reference check state.
 		 * 
 		 * @param command Command describing the action that will update the
 		 *                Application's state.
@@ -501,8 +667,22 @@ public class Application {
 		 */
 		@Override
 		public void updateState(Command command) {
-			// TODO Auto-generated method stub
+			CommandValue c = command.getCommand();
+			String reviewer = command.getReviewerId();
 
+			if (c == CommandValue.ACCEPT) {
+				if(reviewer != null) {
+					setReviewer(reviewer);
+				}
+				state = offerState;
+			} else if (c == CommandValue.REJECT) {
+				setResolution(Command.R_REFCHKCOMPLETED);
+				state = closedState;
+			} else {
+				throw new UnsupportedOperationException();
+			}
+			
+			addNote(command.getNote());
 		}
 
 		/**
@@ -512,8 +692,7 @@ public class Application {
 		 */
 		@Override
 		public String getStateName() {
-			// TODO Auto-generated method stub
-			return null;
+			return REFCHK_NAME;
 		}
 
 	}
@@ -539,10 +718,25 @@ public class Application {
 		 */
 		@Override
 		public void updateState(Command command) {
-			// TODO Auto-generated method stub
+			CommandValue c = command.getCommand();
+			String reviewer = command.getReviewerId();
 
+			if (c == CommandValue.ACCEPT) {
+				if(reviewer != null) {
+					setReviewer(reviewer);
+				}
+				setResolution(Command.R_OFFERCOMPLETED);
+				state = closedState;
+			} else if (c == CommandValue.REJECT) {
+				setResolution(Command.R_OFFERCOMPLETED);
+				state = closedState;
+			} else {
+				throw new UnsupportedOperationException();
+			}
+			
+			addNote(command.getNote());
 		}
-		
+
 		/**
 		 * Returns the name of offer state as a String.
 		 * 
@@ -550,8 +744,7 @@ public class Application {
 		 */
 		@Override
 		public String getStateName() {
-			// TODO Auto-generated method stub
-			return null;
+			return OFFER_NAME;
 		}
 
 	}
@@ -567,8 +760,9 @@ public class Application {
 
 		/**
 		 * Update the Application based on the given Command depending on specific
-		 * abilities of an application in wait list state. An UnsupportedOperationException
-		 * is thrown if the Command is not a valid action for the wait list state.
+		 * abilities of an application in wait list state. An
+		 * UnsupportedOperationException is thrown if the Command is not a valid action
+		 * for the wait list state.
 		 * 
 		 * @param command Command describing the action that will update the
 		 *                Application's state.
@@ -577,8 +771,25 @@ public class Application {
 		 */
 		@Override
 		public void updateState(Command command) {
-			// TODO Auto-generated method stub
-
+			CommandValue c = command.getCommand();
+			
+			if(c == CommandValue.REOPEN) {
+				if(getResolution() == Command.R_INTCOMPLETED) {
+					if(command.getReviewerId() != null) {
+						setReviewer(command.getReviewerId());
+					}
+					state = refChkState;
+				}
+				else if (getResolution() == Command.R_REVCOMPLETED && getAppType() == A_NEW) {
+					setAppType(A_OLD);
+					state = reviewState;
+				}
+			}
+			else {
+				throw new UnsupportedOperationException();
+			}
+			
+			addNote(command.getNote());
 		}
 
 		/**
@@ -588,8 +799,7 @@ public class Application {
 		 */
 		@Override
 		public String getStateName() {
-			// TODO Auto-generated method stub
-			return null;
+			return WAITLIST_NAME;
 		}
 
 	}
@@ -615,8 +825,19 @@ public class Application {
 		 */
 		@Override
 		public void updateState(Command command) {
-			// TODO Auto-generated method stub
-
+			CommandValue c = command.getCommand();
+			
+			if(c == CommandValue.REOPEN) {
+				if(getAppType() == A_NEW  && getResolution() == Command.R_REVCOMPLETED) {
+					setAppType(A_OLD);
+					state = reviewState;
+				}
+			}
+			else {
+				throw new UnsupportedOperationException();
+			}
+			
+			addNote(command.getNote());
 		}
 
 		/**
@@ -626,8 +847,7 @@ public class Application {
 		 */
 		@Override
 		public String getStateName() {
-			// TODO Auto-generated method stub
-			return null;
+			return CLOSED_NAME;
 		}
 
 	}
