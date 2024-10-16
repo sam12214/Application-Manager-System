@@ -1,5 +1,8 @@
 package edu.ncsu.csc216.app_manager.model.io;
 
+import java.io.IOException;
+import java.io.PrintStream;
+import java.io.File;
 import java.util.List;
 
 import edu.ncsu.csc216.app_manager.model.application.Application;
@@ -23,6 +26,16 @@ public class AppWriter {
 	 *                                  error occur
 	 */
 	public static void writeAppsToFile(String fileName, List<Application> apps) {
-
+		try {
+			PrintStream fileWriter = new PrintStream(new File(fileName));
+			
+			for(int i = 0; i < apps.size(); i++) {
+				fileWriter.println(apps.get(i).toString());
+			}
+			
+			fileWriter.close();
+		} catch (IOException e) {
+			throw new IllegalArgumentException("Unable to save file.");
+		}
 	}
 }

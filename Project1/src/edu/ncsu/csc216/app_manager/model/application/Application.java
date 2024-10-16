@@ -440,7 +440,11 @@ public class Application {
 		String notesString = "";
 
 		for (int i = 0; i < notes.size(); i++) {
-			notesString += "-" + notes.get(i) + "\n";
+			if (i == notes.size() - 1) {
+				notesString += "-" + notes.get(i);
+			} else {
+				notesString += "-" + notes.get(i) + "\n";
+			}
 		}
 
 		return notesString;
@@ -613,7 +617,7 @@ public class Application {
 			String reviewer = command.getReviewerId();
 
 			if (c == CommandValue.ACCEPT) {
-				if(reviewer != null) {
+				if (reviewer != null) {
 					setReviewer(reviewer);
 				}
 				state = refChkState;
@@ -621,7 +625,7 @@ public class Application {
 				setResolution(Command.R_INTCOMPLETED);
 				state = closedState;
 			} else if (c == CommandValue.STANDBY) {
-				if(reviewer != null) {
+				if (reviewer != null) {
 					setReviewer(reviewer);
 				}
 				setResolution(Command.R_INTCOMPLETED);
@@ -629,7 +633,7 @@ public class Application {
 			} else {
 				throw new UnsupportedOperationException();
 			}
-			
+
 			addNote(command.getNote());
 		}
 
@@ -671,7 +675,7 @@ public class Application {
 			String reviewer = command.getReviewerId();
 
 			if (c == CommandValue.ACCEPT) {
-				if(reviewer != null) {
+				if (reviewer != null) {
 					setReviewer(reviewer);
 				}
 				state = offerState;
@@ -681,7 +685,7 @@ public class Application {
 			} else {
 				throw new UnsupportedOperationException();
 			}
-			
+
 			addNote(command.getNote());
 		}
 
@@ -722,7 +726,7 @@ public class Application {
 			String reviewer = command.getReviewerId();
 
 			if (c == CommandValue.ACCEPT) {
-				if(reviewer != null) {
+				if (reviewer != null) {
 					setReviewer(reviewer);
 				}
 				setResolution(Command.R_OFFERCOMPLETED);
@@ -733,7 +737,7 @@ public class Application {
 			} else {
 				throw new UnsupportedOperationException();
 			}
-			
+
 			addNote(command.getNote());
 		}
 
@@ -772,23 +776,21 @@ public class Application {
 		@Override
 		public void updateState(Command command) {
 			CommandValue c = command.getCommand();
-			
-			if(c == CommandValue.REOPEN) {
-				if(getResolution() == Command.R_INTCOMPLETED) {
-					if(command.getReviewerId() != null) {
+
+			if (c == CommandValue.REOPEN) {
+				if (getResolution() == Command.R_INTCOMPLETED) {
+					if (command.getReviewerId() != null) {
 						setReviewer(command.getReviewerId());
 					}
 					state = refChkState;
-				}
-				else if (getResolution() == Command.R_REVCOMPLETED && getAppType() == A_NEW) {
+				} else if (getResolution() == Command.R_REVCOMPLETED && getAppType() == A_NEW) {
 					setAppType(A_OLD);
 					state = reviewState;
 				}
-			}
-			else {
+			} else {
 				throw new UnsupportedOperationException();
 			}
-			
+
 			addNote(command.getNote());
 		}
 
@@ -826,17 +828,16 @@ public class Application {
 		@Override
 		public void updateState(Command command) {
 			CommandValue c = command.getCommand();
-			
-			if(c == CommandValue.REOPEN) {
-				if(getAppType() == A_NEW  && getResolution() == Command.R_REVCOMPLETED) {
+
+			if (c == CommandValue.REOPEN) {
+				if (getAppType() == A_NEW && getResolution() == Command.R_REVCOMPLETED) {
 					setAppType(A_OLD);
 					state = reviewState;
 				}
-			}
-			else {
+			} else {
 				throw new UnsupportedOperationException();
 			}
-			
+
 			addNote(command.getNote());
 		}
 
