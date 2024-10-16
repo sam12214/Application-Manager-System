@@ -1,8 +1,15 @@
 package edu.ncsu.csc216.app_manager.model.io;
 
+import java.io.FileNotFoundException;
+import java.io.FileInputStream;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Scanner;
 
 import edu.ncsu.csc216.app_manager.model.application.Application;
+
+//TODO: update throws
 
 /**
  * Reads Applications from a text file and processes each Application by
@@ -30,8 +37,30 @@ public class AppReader {
 	 *                                  Applications.
 	 */
 	public static List<Application> readAppsFromFile(String fileName) {
-		return null;
+		try {
+			Scanner fileReader = new Scanner(new FileInputStream(fileName));
+			List<Application> apps = new ArrayList<Application>();
+			String file = "";
 
+			while (fileReader.hasNextLine()) {
+				file += fileReader.nextLine() + "\n";
+			}
+
+			Scanner parser = new Scanner(file);
+			parser.useDelimiter("\\r?\\n?[*]");
+
+			while (parser.hasNext()) {
+				Application app = processApp(parser.next());
+				apps.add(app);
+			}
+
+			fileReader.close();
+			parser.close();
+			return apps;
+
+		} catch (FileNotFoundException e) {
+			throw new IllegalArgumentException("Unable to load file.");
+		}
 	}
 
 	/**
@@ -41,12 +70,54 @@ public class AppReader {
 	 * any fields of the Application is invalid an IllegalArgumentException is
 	 * thrown.
 	 * 
-	 * @param line String representing a single Application to be read
+	 * @param application String representing a single Application to be read
 	 * @return an single Application based on String input
 	 * @throws IllegalArgumentException if any fields of the Application are invalid
 	 */
-	private Application processApp(String line) {
-		return null;
+	private static Application processApp(String application) {
+		try {
+			String appInfo = "";
+			String appNotes = "";
 
+			Scanner appReader = new Scanner(application);
+			int line = 1;
+
+			while (appReader.hasNextLine()) {
+				if (line == 1) {
+					appInfo += appReader.nextLine();
+					++line;
+				} else {
+					appNotes += appReader.nextLine();
+				}
+			}
+
+			Scanner infoReader = new Scanner(appInfo);
+			infoReader.useDelimiter(",");
+
+			int id = Integer.parseInt(infoReader.next());
+			String state = infoReader.next();
+			String appType = infoReader.next();
+			String summary = infoReader.next();
+			String reviewer = infoReader.next();
+			boolean confirmed = Boolean.parseBoolean(infoReader.next());
+			String resolution = infoReader.next();
+
+			Scanner noteReader = new Scanner(appNotes);
+			noteReader.useDelimiter("\r?\n?[-]");
+			ArrayList<String> notes = new ArrayList<String>();
+
+			while (noteReader.hasNext()) {
+				notes.add(noteReader.next());
+			}
+
+			appReader.close();
+			infoReader.close();
+			noteReader.close();
+			Application app = new Application(id, state, appType, summary, reviewer, confirmed, resolution, notes);
+			return app;
+		} catch (NoSuchElementException e) {
+			throw new IllegalArgumentException("Unable to load file.");
+		}
 	}
+
 }
