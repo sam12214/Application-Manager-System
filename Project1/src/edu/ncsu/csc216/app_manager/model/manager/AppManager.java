@@ -1,8 +1,12 @@
 package edu.ncsu.csc216.app_manager.model.manager;
 
+import java.util.List;
+
 import edu.ncsu.csc216.app_manager.model.application.Application;
 import edu.ncsu.csc216.app_manager.model.application.Application.AppType;
 import edu.ncsu.csc216.app_manager.model.command.Command;
+import edu.ncsu.csc216.app_manager.model.io.AppReader;
+import edu.ncsu.csc216.app_manager.model.io.AppWriter;
 
 /**
  * Maintains the AppList application list and handles Commands from GUI.
@@ -22,14 +26,23 @@ public class AppManager {
 	private static AppManager singleton;
 
 	/**
+	 * Constructs the AppManager object. Instantiates the appList.
+	 */
+	private AppManager() {
+		appList = new AppList();
+	}
+	
+	/**
 	 * Returns the single instance of AppManager. If the instance has not been
 	 * instantiated yet it is instantiated.
 	 * 
 	 * @return the single instance of AppManager
 	 */
 	public static AppManager getInstance() {
-		return null;
-
+		if(singleton == null) {
+			singleton = new AppManager();
+		}
+		return singleton;
 	}
 
 	/**
@@ -40,7 +53,7 @@ public class AppManager {
 	 * @param fileName the specified file name to write to
 	 */
 	public void saveAppsToFile(String fileName) {
-
+		AppWriter.writeAppsToFile(fileName, appList.getApps());
 	}
 
 	/**
@@ -52,7 +65,8 @@ public class AppManager {
 	 * @param fileName
 	 */
 	public void loadAppsFromFile(String fileName) {
-
+		List<Application> apps = AppReader.readAppsFromFile(fileName);
+		appList.addApps(apps); 
 	}
 
 	/**
@@ -60,7 +74,7 @@ public class AppManager {
 	 * point to.
 	 */
 	public void createNewAppList() {
-
+		appList = new AppList();
 	}
 
 	/**
@@ -71,8 +85,19 @@ public class AppManager {
 	 * @return a 2d object array that represents the entire list of applications.
 	 */
 	public Object[][] getAppListAsArray() {
-		return null;
-
+		List<Application> apps = appList.getApps();
+		Object[][] appListArray = new Object[apps.size()][4];
+		
+		for(int i = 0; i < apps.size(); i++) {
+			Application a = apps.get(i);
+			
+			appListArray[i][0] = a.getAppId();
+			appListArray[i][1] = a.getStateName();
+			appListArray[i][2] = a.getAppType();
+			appListArray[i][3] = a.getSummary();
+		}
+		
+		return appListArray;
 	}
 
 	/**
@@ -87,8 +112,24 @@ public class AppManager {
 	 * @throws IllegalArgumentException if appType is null
 	 */
 	public Object[][] getAppListAsArrayByAppType(String appType) {
-		return null;
-
+		if(appType == null) {
+			throw new IllegalArgumentException();
+		}
+		
+		List<Application> apps = appList.getAppsByType(appType);
+		Object[][] appListArray = new Object[apps.size()][4];
+		
+		for(int i = 0; i < apps.size(); i++) {
+			Application a = apps.get(i);
+			
+			appListArray[i][0] = a.getAppId();
+			appListArray[i][1] = a.getStateName();
+			appListArray[i][2] = a.getAppType();
+			appListArray[i][3] = a.getSummary();
+		}
+		
+		return appListArray;
+		
 	}
 
 	/**
@@ -99,8 +140,7 @@ public class AppManager {
 	 * @return the Application with the specified id, otherwise null
 	 */
 	public Application getAppById(int id) {
-		return null;
-
+		return appList.getAppById(id);
 	}
 
 	/**
@@ -112,7 +152,7 @@ public class AppManager {
 	 * @param command the command to be applied to the application
 	 */
 	public void executeCommand(int id, Command command) {
-
+		appList.executeCommand(id, command);
 	}
 
 	/**
@@ -123,7 +163,7 @@ public class AppManager {
 	 * @param id the specified id of the application
 	 */
 	public void deleteAppById(int id) {
-
+		appList.deleteAppById(id);
 	}
 
 	/**
@@ -137,6 +177,6 @@ public class AppManager {
 	 * @throws IllegalArguementException if any fields for Application are invalid.
 	 */
 	public void addAppToList(AppType appType, String summary, String note) {
-
+		appList.addApp(appType, summary, note);
 	}
 }
