@@ -28,7 +28,7 @@ public class AppList {
 	 * resets the counter to 0.
 	 */
 	public AppList() {
-		counter = 0;
+		counter = 1;
 		apps = new ArrayList<Application>();
 	}
 

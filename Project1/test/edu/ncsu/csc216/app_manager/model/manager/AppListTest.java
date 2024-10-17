@@ -2,7 +2,13 @@ package edu.ncsu.csc216.app_manager.model.manager;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
+
+import edu.ncsu.csc216.app_manager.model.application.Application;
+import edu.ncsu.csc216.app_manager.model.application.Application.AppType;
+import edu.ncsu.csc216.app_manager.model.io.AppReader;
 
 /**
  * Tests for AppList class
@@ -15,7 +21,27 @@ class AppListTest {
 	 */
 	@Test
 	public void testAddApp() {
-		fail("Not yet implemented");
+		AppList l = new AppList();
+		l.addApp(AppType.NEW, "summary", "note");
+		l.addApp(AppType.NEW, "summary", "note");
+		
+		List<Application> appList = l.getApps();
+		
+		assertEquals(1, appList.get(0).getAppId());
+		assertEquals(2, appList.get(1).getAppId());
+		
+		List<Application> apps = AppReader.readAppsFromFile("test-files/act_app_closed.txt");
+		l.addApps(apps);
+		
+		List<Application> appList2 = l.getApps();
+
+		assertEquals(4, appList2.get(2).getAppId());
+		l.addApp(AppType.NEW, "summary", "note");
+		
+		List<Application> appList3 = l.getApps();
+
+		assertEquals(5, appList3.get(3).getAppId());
+
 	}
 
 	/**
@@ -24,7 +50,18 @@ class AppListTest {
 	 */
 	@Test
 	public void testAddApps() {
-		fail("Not yet implemented");
+		AppList l = new AppList();
+		List<Application> apps = AppReader.readAppsFromFile("test-files/app1.txt");
+		
+		l.addApps(apps);
+		List<Application> appList = l.getApps();
+		assertEquals(6, appList.size());
+		assertEquals(1, appList.get(0).getAppId());
+		assertEquals(3, appList.get(1).getAppId());
+		assertEquals(7, appList.get(2).getAppId());
+		assertEquals(14, appList.get(3).getAppId());
+		assertEquals(15, appList.get(4).getAppId());
+		assertEquals(16, appList.get(5).getAppId());
 	}
 
 	/**
