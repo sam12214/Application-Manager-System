@@ -217,7 +217,24 @@ class ApplicationTest {
 		
 		assertEquals(Application.CLOSED_NAME, a.getStateName());
 		assertEquals(Command.R_OFFERCOMPLETED, a.getResolution());
-
+		
+		ArrayList<String> notes2 = new ArrayList<String>();
+		notes.add("[Review] note 1");
+		Application a2  = new Application(1, "Review", "New", "summary", null, false, null, notes);
+		
+		Command c6 = new Command(CommandValue.REJECT, null, Resolution.REVCOMPLETED, "note 1");
+		
+		a2.update(c6);
+		
+		assertEquals(Application.CLOSED_NAME, a2.getStateName());
+		assertEquals(Application.A_NEW, a2.getAppType());
+		
+		Command c7 = new Command(CommandValue.REOPEN, null, null, "note 2");
+		
+		a2.update(c7);
+		
+		assertEquals(Application.REVIEW_NAME, a2.getStateName());
+		assertEquals(Application.A_OLD, a2.getAppType());
 	}
 
 }
