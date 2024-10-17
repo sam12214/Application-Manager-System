@@ -88,6 +88,9 @@ public class AppReader {
 					++line;
 				} else {
 					appNotes += appReader.nextLine();
+					if (appReader.hasNextLine()) {
+						appNotes += "\n";
+					}
 				}
 			}
 
@@ -98,16 +101,16 @@ public class AppReader {
 			String state = infoReader.next();
 			String appType = infoReader.next();
 			String summary = infoReader.next();
-			
+
 			String reviewer = infoReader.next();
-			if("".equals(reviewer)) {
+			if ("".equals(reviewer)) {
 				reviewer = null;
 			}
-			
+
 			boolean confirmed = Boolean.parseBoolean(infoReader.next());
-			
+
 			String resolution = "";
-			if(infoReader.hasNext()) {
+			if (infoReader.hasNext()) {
 				resolution += infoReader.next();
 			} else {
 				resolution = null;

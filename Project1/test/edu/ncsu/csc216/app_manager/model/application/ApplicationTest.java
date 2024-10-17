@@ -47,9 +47,9 @@ class ApplicationTest {
 		assertEquals(Application.REVIEW_NAME, a.getStateName());
 		assertEquals(Application.A_NEW, a.getAppType());
 		assertEquals("summary", a.getSummary());
-		assertNull(a.getReviewer());
+		assertEquals("", a.getReviewer());
 		assertFalse(a.isProcessed());
-		assertNull(a.getResolution());
+		assertEquals("",a.getResolution());
 		assertEquals("-[Review] note 1", a.getNotesString());
 		assertEquals(notes1, a.getNotes());
 		
@@ -64,7 +64,7 @@ class ApplicationTest {
 		assertEquals("summary", a2.getSummary());
 		assertEquals("reviewer", a2.getReviewer());
 		assertFalse(a2.isProcessed());
-		assertNull(a2.getResolution());
+		assertEquals("", a2.getResolution());
 		assertEquals("-[Review] note 1\n"
 				+ "-[Interview] note 2", a2.getNotesString());
 		assertEquals(notes2, a2.getNotes());

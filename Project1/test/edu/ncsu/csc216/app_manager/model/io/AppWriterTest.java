@@ -2,7 +2,14 @@ package edu.ncsu.csc216.app_manager.model.io;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.List;
+import java.util.Scanner;
+
 import org.junit.jupiter.api.Test;
+
+import edu.ncsu.csc216.app_manager.model.application.Application;
 
 /**
  * Tests for AppWriter class
@@ -15,7 +22,33 @@ class AppWriterTest {
 	 */
 	@Test
 	public void testWriteAppsToFile() {
-		fail("Not yet implemented");
+		List<Application> apps = AppReader.readAppsFromFile("test-files/app1.txt");
+		
+		AppWriter.writeAppsToFile("test-files/actual_app1.txt", apps);
+		
+		checkFiles("test-files/app1.txt", "test-files/actual_app1.txt");
+	}
+	
+	/**
+	 * Helper method to compare two files for the same contents
+	 * 
+	 * @param expFile expected output
+	 * @param actFile actual output
+	 */
+	private void checkFiles(String expFile, String actFile) {
+		try {
+			Scanner expScanner = new Scanner(new FileInputStream(expFile));
+			Scanner actScanner = new Scanner(new FileInputStream(actFile));
+
+			while (expScanner.hasNextLine()) {
+				assertEquals(expScanner.nextLine(), actScanner.nextLine());
+			}
+
+			expScanner.close();
+			actScanner.close();
+		} catch (IOException e) {
+			fail("Error reading files.");
+		}
 	}
 
 }
