@@ -109,13 +109,14 @@ public class Application {
 		if (appType == null) {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
+		
+		this.state = reviewState;
 
 		setAppId(id);
 		setSummary(summary);
 		addNote(note);
-
-		this.state = reviewState;
 		this.appType = appType;
+		
 		this.reviewer = null;
 		this.processPaperwork = false;
 		this.resolution = null;
@@ -372,7 +373,10 @@ public class Application {
 	 *                                  created." if input is empty
 	 */
 	private void setReviewer(String reviewer) {
-		if (reviewer.equals("")) {
+		if(reviewer == null) {
+			this.reviewer = null;
+		}
+		else if (reviewer.equals("")) {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
 
@@ -783,6 +787,7 @@ public class Application {
 						setReviewer(command.getReviewerId());
 					}
 					state = refChkState;
+					setProcessPaperwork(true);
 				} else if (getResolution() == Command.R_REVCOMPLETED && getAppType() == A_NEW) {
 					setAppType(A_OLD);
 					state = reviewState;
