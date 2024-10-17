@@ -2,7 +2,11 @@ package edu.ncsu.csc216.app_manager.model.io;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
+
+import edu.ncsu.csc216.app_manager.model.application.Application;
 
 /**
  * Tests for AppReader class
@@ -15,7 +19,9 @@ class AppReaderTest {
 	 */
 	@Test
 	public void testReadAppsFromFile() {
-		fail("Not yet implemented");
+		List<Application> apps = AppReader.readAppsFromFile("test-files/app1.txt");
+		
+		assertEquals(6, apps.size());
 	}
 
 }

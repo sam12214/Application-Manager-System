@@ -98,9 +98,20 @@ public class AppReader {
 			String state = infoReader.next();
 			String appType = infoReader.next();
 			String summary = infoReader.next();
+			
 			String reviewer = infoReader.next();
+			if("".equals(reviewer)) {
+				reviewer = null;
+			}
+			
 			boolean confirmed = Boolean.parseBoolean(infoReader.next());
-			String resolution = infoReader.next();
+			
+			String resolution = "";
+			if(infoReader.hasNext()) {
+				resolution += infoReader.next();
+			} else {
+				resolution = null;
+			}
 
 			Scanner noteReader = new Scanner(appNotes);
 			noteReader.useDelimiter("\r?\n?[-]");
