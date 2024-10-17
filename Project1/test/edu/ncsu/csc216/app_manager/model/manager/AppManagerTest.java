@@ -2,7 +2,15 @@ package edu.ncsu.csc216.app_manager.model.manager;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.List;
+import java.util.Scanner;
+
 import org.junit.jupiter.api.Test;
+
+import edu.ncsu.csc216.app_manager.model.application.Application;
+import edu.ncsu.csc216.app_manager.model.io.AppReader;
 
 /**
  * Tests for AppManager class
@@ -15,8 +23,16 @@ class AppManagerTest {
 	 */
 	@Test
 	public void testGetInstance() {
-		fail("Not yet implemented");
+		AppManager m = AppManager.getInstance();
+		m.createNewAppList();
+		m.loadAppsFromFile("test-files/app1.txt");
+		
+		AppManager m2 = AppManager.getInstance();
+		
+		assertEquals(m.getAppById(1), m2.getAppById(1));
+		
 	}
+	
 
 	/**
 	 * Test method for
@@ -24,7 +40,13 @@ class AppManagerTest {
 	 */
 	@Test
 	public void testSaveAppsToFile() {
-		fail("Not yet implemented");
+		AppManager m = AppManager.getInstance();
+		m.createNewAppList();
+		m.loadAppsFromFile("test-files/act_app_interview.txt");
+		
+		m.saveAppsToFile("test-files/actual_interview.txt");
+		
+		checkFiles("test-files/act_app_interview.txt", "test-files/actual_interview.txt");
 	}
 
 	/**
@@ -33,7 +55,13 @@ class AppManagerTest {
 	 */
 	@Test
 	public void testLoadAppsFromFile() {
-		fail("Not yet implemented");
+		AppManager m = AppManager.getInstance();
+		m.createNewAppList();
+		m.loadAppsFromFile("test-files/act_app_closed.txt");
+		
+		Application a = m.getAppById(4);
+		
+		assertEquals(Application.CLOSED_NAME, a.getStateName());
 	}
 
 	/**
@@ -51,7 +79,15 @@ class AppManagerTest {
 	 */
 	@Test
 	public void testGetAppListAsArray() {
-		fail("Not yet implemented");
+		AppManager m = AppManager.getInstance();
+		m.createNewAppList();
+		m.loadAppsFromFile("test-files/app1.txt");
+		Object[][] list = m.getAppListAsArray();
+		
+		assertEquals(1, list[0][0]);
+		assertEquals(Application.REVIEW_NAME, list[0][1]);
+		assertEquals(Application.A_NEW, list[0][2]);
+		assertEquals("Application summary", list[0][3]);
 	}
 
 	/**
@@ -60,7 +96,15 @@ class AppManagerTest {
 	 */
 	@Test
 	public void testGetAppListAsArrayByAppType() {
-		fail("Not yet implemented");
+		AppManager m = AppManager.getInstance();
+		m.createNewAppList();
+		m.loadAppsFromFile("test-files/app1.txt");
+		Object[][] list = m.getAppListAsArrayByAppType("Old");
+		
+		assertEquals(3, list[0][0]);
+		assertEquals(Application.INTERVIEW_NAME, list[0][1]);
+		assertEquals(Application.A_OLD, list[0][2]);
+		assertEquals("Application summary", list[0][3]);
 	}
 
 	/**
@@ -98,5 +142,28 @@ class AppManagerTest {
 	public void testAddAppToList() {
 		fail("Not yet implemented");
 	}
+	
+	/**
+	 * Helper method to compare two files for the same contents
+	 * 
+	 * @param expFile expected output
+	 * @param actFile actual output
+	 */
+	private void checkFiles(String expFile, String actFile) {
+		try {
+			Scanner expScanner = new Scanner(new FileInputStream(expFile));
+			Scanner actScanner = new Scanner(new FileInputStream(actFile));
+
+			while (expScanner.hasNextLine()) {
+				assertEquals(expScanner.nextLine(), actScanner.nextLine());
+			}
+
+			expScanner.close();
+			actScanner.close();
+		} catch (IOException e) {
+			fail("Error reading files.");
+		}
+	}
+
 
 }
