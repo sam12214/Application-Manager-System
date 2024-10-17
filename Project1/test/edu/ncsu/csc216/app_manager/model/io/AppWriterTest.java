@@ -1,6 +1,8 @@
 package edu.ncsu.csc216.app_manager.model.io;
 
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -23,6 +25,7 @@ class AppWriterTest {
 	@Test
 	public void testWriteAppsToFile() {
 		List<Application> apps = AppReader.readAppsFromFile("test-files/app1.txt");
+		assertEquals(6, apps.size());
 		
 		AppWriter.writeAppsToFile("test-files/actual_app1.txt", apps);
 		

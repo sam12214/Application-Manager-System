@@ -1,6 +1,8 @@
 package edu.ncsu.csc216.app_manager.model.manager;
 
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.List;
 

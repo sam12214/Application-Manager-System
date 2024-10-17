@@ -1,16 +1,15 @@
 package edu.ncsu.csc216.app_manager.model.manager;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.util.List;
 import java.util.Scanner;
 
 import org.junit.jupiter.api.Test;
 
 import edu.ncsu.csc216.app_manager.model.application.Application;
-import edu.ncsu.csc216.app_manager.model.io.AppReader;
 
 /**
  * Tests for AppManager class
@@ -26,13 +25,12 @@ class AppManagerTest {
 		AppManager m = AppManager.getInstance();
 		m.createNewAppList();
 		m.loadAppsFromFile("test-files/app1.txt");
-		
+
 		AppManager m2 = AppManager.getInstance();
-		
+
 		assertEquals(m.getAppById(1), m2.getAppById(1));
-		
+
 	}
-	
 
 	/**
 	 * Test method for
@@ -44,8 +42,12 @@ class AppManagerTest {
 		m.createNewAppList();
 		m.loadAppsFromFile("test-files/act_app_interview.txt");
 		
+		Application a = m.getAppById(5);
+
+		assertEquals(Application.INTERVIEW_NAME, a.getStateName());
+
 		m.saveAppsToFile("test-files/actual_interview.txt");
-		
+
 		checkFiles("test-files/act_app_interview.txt", "test-files/actual_interview.txt");
 	}
 
@@ -58,9 +60,9 @@ class AppManagerTest {
 		AppManager m = AppManager.getInstance();
 		m.createNewAppList();
 		m.loadAppsFromFile("test-files/act_app_closed.txt");
-		
+
 		Application a = m.getAppById(4);
-		
+
 		assertEquals(Application.CLOSED_NAME, a.getStateName());
 	}
 
@@ -83,7 +85,7 @@ class AppManagerTest {
 		m.createNewAppList();
 		m.loadAppsFromFile("test-files/app1.txt");
 		Object[][] list = m.getAppListAsArray();
-		
+
 		assertEquals(1, list[0][0]);
 		assertEquals(Application.REVIEW_NAME, list[0][1]);
 		assertEquals(Application.A_NEW, list[0][2]);
@@ -100,7 +102,7 @@ class AppManagerTest {
 		m.createNewAppList();
 		m.loadAppsFromFile("test-files/app1.txt");
 		Object[][] list = m.getAppListAsArrayByAppType("Old");
-		
+
 		assertEquals(3, list[0][0]);
 		assertEquals(Application.INTERVIEW_NAME, list[0][1]);
 		assertEquals(Application.A_OLD, list[0][2]);
@@ -142,7 +144,7 @@ class AppManagerTest {
 	public void testAddAppToList() {
 		fail("Not yet implemented");
 	}
-	
+
 	/**
 	 * Helper method to compare two files for the same contents
 	 * 
@@ -164,6 +166,5 @@ class AppManagerTest {
 			fail("Error reading files.");
 		}
 	}
-
 
 }
