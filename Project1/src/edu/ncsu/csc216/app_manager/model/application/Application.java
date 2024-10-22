@@ -145,10 +145,6 @@ public class Application {
 			String resolution, ArrayList<String> notes) {
 		setState(state);
 		
-		if(this.state instanceof WaitlistState && appType.equals(A_OLD)) {
-			throw new IllegalArgumentException("Application cannot be created.");
-		}
-		
 		setAppType(appType);
 
 		if (this.state instanceof InterviewState || this.state instanceof RefChkState
@@ -165,6 +161,10 @@ public class Application {
 		}
 
 		setResolution(resolution);
+		
+		if(this.resolution == Resolution.INTCOMPLETED && (reviewer == null || "".equals(reviewer))) {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
 
 		if (this.state instanceof InterviewState || this.state instanceof RefChkState
 				|| this.state instanceof OfferState) {
