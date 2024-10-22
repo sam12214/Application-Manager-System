@@ -109,14 +109,14 @@ public class Application {
 		if (appType == null) {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
-		
+
 		this.state = reviewState;
 
 		setAppId(id);
 		setSummary(summary);
 		addNote(note);
 		this.appType = appType;
-		
+
 		this.reviewer = null;
 		this.processPaperwork = false;
 		this.resolution = null;
@@ -144,7 +144,7 @@ public class Application {
 	public Application(int id, String state, String appType, String summary, String reviewer, boolean confirmed,
 			String resolution, ArrayList<String> notes) {
 		setState(state);
-		
+
 		setAppType(appType);
 
 		if (this.state instanceof InterviewState || this.state instanceof RefChkState
@@ -161,8 +161,9 @@ public class Application {
 		}
 
 		setResolution(resolution);
-		
-		if(this.resolution == Resolution.INTCOMPLETED && (reviewer == null || "".equals(reviewer))) {
+
+		if (this.resolution == Resolution.INTCOMPLETED && this.state instanceof WaitlistState
+				&& (reviewer == null || "".equals(reviewer))) {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
 
@@ -381,7 +382,7 @@ public class Application {
 	 *                                  created." if input is empty
 	 */
 	private void setReviewer(String reviewer) {
-		if(reviewer == null || "".equals(reviewer)) {
+		if (reviewer == null || "".equals(reviewer)) {
 			this.reviewer = null;
 		} else {
 			this.reviewer = reviewer;
