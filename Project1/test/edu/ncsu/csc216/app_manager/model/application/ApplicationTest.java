@@ -3,6 +3,7 @@ package edu.ncsu.csc216.app_manager.model.application;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -235,6 +236,15 @@ class ApplicationTest {
 		
 		assertEquals(Application.REVIEW_NAME, a2.getStateName());
 		assertEquals(Application.A_OLD, a2.getAppType());
+	}
+	
+	@Test
+	public void testConstructor() {
+		ArrayList<String> notes = new ArrayList<String>();
+		notes.add("[Review] note 1");
+		Application a = new Application(42, "Closed", "Old", "summary", "", false, "InterviewCompleted", notes);
+		
+		assertNull(a.getReviewer());
 	}
 
 }

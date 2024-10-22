@@ -378,12 +378,13 @@ public class Application {
 	private void setReviewer(String reviewer) {
 		if(reviewer == null || "".equals(reviewer)) {
 			this.reviewer = null;
+		} else {
+			this.reviewer = reviewer;
 		}
 //		else if (reviewer.equals("")) {
 //			throw new IllegalArgumentException("Application cannot be created.");
 //		}
 
-		this.reviewer = reviewer;
 	}
 
 	/**
