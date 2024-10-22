@@ -198,7 +198,7 @@ public class Application {
 			return Command.R_REVCOMPLETED;
 		}
 
-		return "";
+		return null;
 	}
 
 	/**
