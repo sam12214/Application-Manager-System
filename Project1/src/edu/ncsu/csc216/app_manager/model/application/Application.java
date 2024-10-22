@@ -173,7 +173,7 @@ public class Application {
 				throw new IllegalArgumentException("Application cannot be created.");
 			}
 		} else if (this.state instanceof ReviewState) {
-			if (reviewer != null || !("".equals(reviewer))) {
+			if (!(reviewer == null || ("".equals(reviewer)))) {
 				throw new IllegalArgumentException("Application cannot be created.");
 			}
 		}
