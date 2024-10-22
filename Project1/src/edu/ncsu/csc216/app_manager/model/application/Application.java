@@ -361,9 +361,9 @@ public class Application {
 	 * @return String representing reviewer for an application
 	 */
 	public String getReviewer() {
-		if(reviewer == null) {
-			return "";
-		}
+//		if(reviewer == null) {
+//			return "";
+//		}
 		return reviewer;
 	}
 
