@@ -211,7 +211,7 @@ public class Application {
 	 *                                  created." if invalid
 	 */
 	private void setResolution(String resolution) {
-		if (resolution == null) {
+		if (resolution == null || "".equals(resolution)) {
 			this.resolution = null;
 		} else if (resolution.equals(Command.R_REVCOMPLETED)) {
 			this.resolution = Resolution.REVCOMPLETED;
