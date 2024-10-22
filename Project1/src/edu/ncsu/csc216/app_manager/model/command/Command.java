@@ -58,7 +58,7 @@ public class Command {
 		if (note == null || note.equals("")) {
 			throw new IllegalArgumentException("Invalid information.");
 		}
-		if (reviewerId == null && c == CommandValue.ACCEPT) {
+		if ((reviewerId == null || "".equals(reviewerId)) && c == CommandValue.ACCEPT) {
 			throw new IllegalArgumentException("Invalid information.");		
 		}
 		if ((c == CommandValue.STANDBY || c == CommandValue.REJECT) && r == null) {
