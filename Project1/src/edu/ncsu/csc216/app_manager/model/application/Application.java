@@ -198,7 +198,7 @@ public class Application {
 			return Command.R_REVCOMPLETED;
 		}
 
-		return null;
+		return "";
 	}
 
 	/**
@@ -361,9 +361,9 @@ public class Application {
 	 * @return String representing reviewer for an application
 	 */
 	public String getReviewer() {
-//		if(reviewer == null) {
-//			return "";
-//		}
+		if(reviewer == null) {
+			return "";
+		}
 		return reviewer;
 	}
 
@@ -447,11 +447,13 @@ public class Application {
 		String notesString = "";
 
 		for (int i = 0; i < notes.size(); i++) {
-			if (i == notes.size() - 1) {
-				notesString += "-" + notes.get(i);
-			} else {
-				notesString += "-" + notes.get(i) + "\n";
-			}
+//			if (i == notes.size() - 1) {
+//				notesString += "-" + notes.get(i);
+//			} else {
+//				notesString += "-" + notes.get(i) + "\n";
+//			}
+			notesString += "-" + notes.get(i) + "\n";
+
 		}
 
 		return notesString;
