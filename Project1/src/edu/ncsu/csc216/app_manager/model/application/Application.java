@@ -144,6 +144,11 @@ public class Application {
 	public Application(int id, String state, String appType, String summary, String reviewer, boolean confirmed,
 			String resolution, ArrayList<String> notes) {
 		setState(state);
+		
+		if(this.state instanceof WaitlistState && appType.equals(A_OLD)) {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
+		
 		setAppType(appType);
 
 		if (this.state instanceof InterviewState || this.state instanceof RefChkState
