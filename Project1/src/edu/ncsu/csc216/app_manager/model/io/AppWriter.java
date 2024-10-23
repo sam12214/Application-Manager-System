@@ -30,7 +30,7 @@ public class AppWriter {
 			PrintStream fileWriter = new PrintStream(new File(fileName));
 			
 			for(int i = 0; i < apps.size(); i++) {
-				fileWriter.println(apps.get(i).toString());
+				fileWriter.print(apps.get(i).toString());
 			}
 			
 			fileWriter.close();
