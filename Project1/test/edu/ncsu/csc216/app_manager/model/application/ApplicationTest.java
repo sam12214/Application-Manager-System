@@ -283,6 +283,43 @@ class ApplicationTest {
 		assertEquals(Application.REFCHK_NAME, a.getStateName());
 		assertTrue(a.isProcessed());
 	}
+	
+	@Test
+	public void testOfferA() {
+		ArrayList<String> notes = new ArrayList<String>();
+		notes.add("[Review] note 1");
+		Application a = new Application(1, "Review", "New", "summary", "", false, "", notes);
+		
+		assertEquals(Application.REVIEW_NAME, a.getStateName());
+		
+		Command c = new Command(CommandValue.ACCEPT, "1", null, "note 2");
+		
+		a.update(c);
+		
+		assertEquals(Application.INTERVIEW_NAME, a.getStateName());
+		assertEquals("1", a.getReviewer());
+		
+		Command c2 = new Command(CommandValue.ACCEPT, "1", null, "note 3");
+		
+		a.update(c2);
+		
+		assertEquals(Application.REFCHK_NAME, a.getStateName());
+		assertTrue(a.isProcessed());
+		
+		Command c3 = new Command(CommandValue.ACCEPT, "1", null, "note 4");
+		
+		a.update(c3);
+		
+		assertEquals(Application.OFFER_NAME, a.getStateName());
+		
+		Command c4 = new Command(CommandValue.ACCEPT, "1", Resolution.OFFERCOMPLETED, "note 5");
+		
+		a.update(c4);
+		
+		assertEquals(Application.CLOSED_NAME, a.getStateName());
+		
+		
+	}
 //
 //	@Test
 //	public void testConstructor2() {

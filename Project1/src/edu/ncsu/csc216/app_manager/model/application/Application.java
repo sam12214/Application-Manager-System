@@ -265,6 +265,8 @@ public class Application {
 			this.appType = AppType.NEW;
 		} else if (appType.equals(A_OLD)) {
 			this.appType = AppType.OLD;
+		} else if (appType.equals(A_HIRED)) {
+			this.appType = AppType.HIRED;
 		} else {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
