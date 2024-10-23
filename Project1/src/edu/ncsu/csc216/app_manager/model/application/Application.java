@@ -205,6 +205,8 @@ public class Application {
 			}
 		} else if ((this.state instanceof InterviewState || this.state instanceof ReviewState) && isProcessed()) {
 			throw new IllegalArgumentException("Application cannot be created.");
+		} else if (this.state instanceof WaitlistState && this.appType == AppType.NEW && isProcessed()) {
+			throw new IllegalArgumentException("Application cannot be created.");
 		}
 
 		setAppId(id);
