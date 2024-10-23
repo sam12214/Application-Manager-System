@@ -701,6 +701,7 @@ public class Application {
 				}
 				state = offerState;
 			} else if (c == CommandValue.REJECT) {
+				setReviewer(reviewer);
 				setResolution(Command.R_REFCHKCOMPLETED);
 				state = closedState;
 			} else {
