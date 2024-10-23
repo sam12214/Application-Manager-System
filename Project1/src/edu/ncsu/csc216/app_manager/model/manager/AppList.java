@@ -63,6 +63,8 @@ public class AppList {
 	 * @param apps the collection of applications to be added to the list
 	 */
 	public void addApps(List<Application> apps) {
+		this.apps = new ArrayList<Application>();
+		
 		for (int i = 0; i < apps.size(); i++) {
 			Application a = apps.get(i);
 			addApp(a);
