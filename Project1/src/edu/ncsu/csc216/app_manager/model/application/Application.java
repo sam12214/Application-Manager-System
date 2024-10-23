@@ -581,8 +581,9 @@ public class Application {
 			String reviewerId = command.getReviewerId();
 
 			if (c == CommandValue.ACCEPT) {
-				setReviewer(command.getReviewerId());
+				setReviewer(reviewerId);
 				state = interviewState;
+				setAppType(A_OLD);
 			} else if (c == CommandValue.REJECT) {
 				setReviewer(reviewerId);
 				setResolution(Command.R_REVCOMPLETED);
