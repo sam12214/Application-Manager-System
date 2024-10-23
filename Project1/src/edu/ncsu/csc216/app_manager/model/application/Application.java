@@ -578,11 +578,13 @@ public class Application {
 		@Override
 		public void updateState(Command command) {
 			CommandValue c = command.getCommand();
+			String reviewerId = command.getReviewerId();
 
 			if (c == CommandValue.ACCEPT) {
 				setReviewer(command.getReviewerId());
 				state = interviewState;
 			} else if (c == CommandValue.REJECT) {
+				setReviewer(reviewerId);
 				setResolution(Command.R_REVCOMPLETED);
 				state = closedState;
 			} else if (c == CommandValue.STANDBY) {

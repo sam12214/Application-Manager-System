@@ -245,6 +245,22 @@ class ApplicationTest {
 
 		assertNull(a.getReviewer());
 	}
+	
+	@Test
+	public void testReviewC() {
+		ArrayList<String> notes = new ArrayList<String>();
+		notes.add("[Review] note 1");
+		Application a = new Application(1, "Review", "New", "summary", "", false, "", notes);
+		
+		assertEquals(Application.REVIEW_NAME, a.getStateName());
+		
+		Command c = new Command(CommandValue.REJECT, null, Resolution.REVCOMPLETED, "note 2");
+		
+		a.update(c);
+		
+		assertEquals(Application.CLOSED_NAME, a.getStateName());
+		assertEquals("1", a.getReviewer());
+	}
 //
 //	@Test
 //	public void testConstructor2() {
