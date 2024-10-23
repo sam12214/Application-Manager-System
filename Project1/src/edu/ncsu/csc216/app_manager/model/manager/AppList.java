@@ -124,6 +124,7 @@ public class AppList {
 	}
 
 	/**
+	 * TODO
 	 * Returns a sublist from the list of applications based on specified
 	 * application type.
 	 * 
@@ -131,6 +132,10 @@ public class AppList {
 	 * @return a sublist filtered based on an application type
 	 */
 	public List<Application> getAppsByType(String type) {
+		if(type == null) {
+			throw new IllegalArgumentException();
+		}
+		
 		List<Application> filteredList = new ArrayList<Application>();
 		
 		for(int i = 0; i < apps.size(); i++) {
