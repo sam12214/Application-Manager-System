@@ -24,5 +24,12 @@ class AppReaderTest {
 		
 		assertEquals(6, apps.size());
 	}
+	
+	@Test
+	public void testReading() {
+		List<Application> apps = AppReader.readAppsFromFile("test-files/app2.txt");
+		assertEquals(7, apps.size());
+
+	}
 
 }

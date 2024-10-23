@@ -110,5 +110,14 @@ class AppListTest {
 	public void testDeleteAppById() {
 		fail("Not yet implemented");
 	}
+	
+	@Test
+	public void testAddingApps() {
+		AppList list = new AppList();
+		List<Application> apps = AppReader.readAppsFromFile("test-files/app2.txt");
+		list.addApps(apps);
+		
+		assertEquals(6, list.getApps().size());
+	}
 
 }

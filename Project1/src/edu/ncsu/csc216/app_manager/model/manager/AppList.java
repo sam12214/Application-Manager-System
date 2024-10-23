@@ -95,17 +95,18 @@ public class AppList {
 
 			if (apps.size() == 0) {
 				apps.add(app);
-			} else {
+			} 
+			else {
 				for (int i = 0; i < apps.size(); i++) {
 					Application a = apps.get(i);
 					
-					if(a.getAppId() < app.getAppId()) {
-						if(apps.size() == i + 1) {
-							apps.add(app);
-						}
-						else if(apps.get(i + 1).getAppId() > app.getAppId()) {
-							apps.add(i + 1, app);
-						}
+					if(app.getAppId() < a.getAppId()) {
+						apps.add(i, app);
+						break;
+					}
+					else if(app.getAppId() > a.getAppId() && i == apps.size() - 1) {
+						apps.add(app);
+						break;
 					}
 				}
 			}
