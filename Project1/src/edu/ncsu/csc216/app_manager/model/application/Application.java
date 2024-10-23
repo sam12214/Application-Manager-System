@@ -579,6 +579,7 @@ public class Application {
 		public void updateState(Command command) {
 			CommandValue c = command.getCommand();
 			String reviewerId = command.getReviewerId();
+			
 
 			if (c == CommandValue.ACCEPT) {
 				setReviewer(reviewerId);
@@ -588,7 +589,7 @@ public class Application {
 				setReviewer(reviewerId);
 				setResolution(Command.R_REVCOMPLETED);
 				state = closedState;
-			} else if (c == CommandValue.STANDBY) {
+			} else if (c == CommandValue.STANDBY && appType == AppType.NEW) {
 				setReviewer(reviewerId);
 				setResolution(Command.R_REVCOMPLETED);
 				state = waitlistState;
