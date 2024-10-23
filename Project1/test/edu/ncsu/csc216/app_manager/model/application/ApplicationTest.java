@@ -261,6 +261,28 @@ class ApplicationTest {
 		assertEquals(Application.CLOSED_NAME, a.getStateName());
 		assertEquals("1", a.getReviewer());
 	}
+	
+	@Test
+	public void testInterviewA() {
+		ArrayList<String> notes = new ArrayList<String>();
+		notes.add("[Review] note 1");
+		Application a = new Application(1, "Review", "New", "summary", "", false, "", notes);
+		
+		assertEquals(Application.REVIEW_NAME, a.getStateName());
+		
+		Command c = new Command(CommandValue.ACCEPT, "1", null, "note 2");
+		
+		a.update(c);
+		
+		assertEquals(Application.INTERVIEW_NAME, a.getStateName());
+		
+		Command c2 = new Command(CommandValue.ACCEPT, "1", null, "note 3");
+		
+		a.update(c2);
+		
+		assertEquals(Application.REFCHK_NAME, a.getStateName());
+		assertTrue(a.isProcessed());
+	}
 //
 //	@Test
 //	public void testConstructor2() {
