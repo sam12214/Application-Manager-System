@@ -163,7 +163,7 @@ public class Application {
 
 		setResolution(resolution);
 		
-		if(this.appType == AppType.NEW && this.resolution != Resolution.REVCOMPLETED) {
+		if(this.appType == AppType.NEW && this.resolution == Resolution.INTCOMPLETED) {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
 
