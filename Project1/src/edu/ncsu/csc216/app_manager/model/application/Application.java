@@ -159,12 +159,12 @@ public class Application {
 				throw new IllegalArgumentException("Application cannot be created.");
 			}
 		}
-		
-		if(this.state instanceof ReviewState && this.appType == AppType.OLD && resolution != null) {
-			throw new IllegalArgumentException("Application cannot be created.");
-		}
 
 		setResolution(resolution);
+		
+		if(this.state instanceof ReviewState && this.appType == AppType.OLD && this.resolution != null) {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
 
 		if (this.resolution == Resolution.INTCOMPLETED && this.state instanceof WaitlistState
 				&& (reviewer == null || "".equals(reviewer))) {
