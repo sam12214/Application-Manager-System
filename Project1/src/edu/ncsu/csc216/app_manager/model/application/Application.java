@@ -642,6 +642,7 @@ public class Application {
 					setReviewer(reviewer);
 				}
 				state = refChkState;
+				setProcessPaperwork(true);
 			} else if (c == CommandValue.REJECT) {
 				setReviewer(reviewer);
 				setResolution(Command.R_INTCOMPLETED);
