@@ -810,6 +810,7 @@ public class Application {
 					}
 					state = refChkState;
 					setProcessPaperwork(true);
+					setResolution(null);
 				} else if (getResolution() == Command.R_REVCOMPLETED && getAppType() == A_NEW) {
 					setAppType(A_OLD);
 					state = reviewState;
