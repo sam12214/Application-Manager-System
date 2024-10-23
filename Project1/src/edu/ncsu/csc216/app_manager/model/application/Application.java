@@ -814,6 +814,7 @@ public class Application {
 				} else if (getResolution() == Command.R_REVCOMPLETED && getAppType() == A_NEW) {
 					setAppType(A_OLD);
 					state = reviewState;
+					setResolution(null);
 				}
 			} else {
 				throw new UnsupportedOperationException();
@@ -861,6 +862,7 @@ public class Application {
 				if (getAppType() == A_NEW && getResolution() == Command.R_REVCOMPLETED) {
 					setAppType(A_OLD);
 					state = reviewState;
+					setResolution(null);
 				}
 			} else {
 				throw new UnsupportedOperationException();
