@@ -483,7 +483,7 @@ public class Application {
 	public String toString() {
 
 		return "*" + getAppId() + "," + getStateName() + "," + getAppType() + "," + getSummary() + "," + getReviewer()
-				+ "," + isProcessed() + "," + getResolution() + "\n" + getNotesString();
+				+ "," + isProcessed() + "," + getResolution() + "\n\r" + getNotesString();
 	}
 
 	/**
