@@ -159,14 +159,12 @@ public class Application {
 				throw new IllegalArgumentException("Application cannot be created.");
 			}
 		}
-		
 
 		setResolution(resolution);
-		
-		if(this.appType == AppType.NEW && this.resolution == Resolution.INTCOMPLETED) {
+
+		if (this.appType == AppType.NEW && this.resolution == Resolution.INTCOMPLETED) {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
-
 
 		if ((this.state instanceof ReviewState || this.state instanceof InterviewState) && this.appType == AppType.OLD
 				&& this.resolution != null) {
@@ -205,7 +203,8 @@ public class Application {
 			}
 		} else if ((this.state instanceof InterviewState || this.state instanceof ReviewState) && isProcessed()) {
 			throw new IllegalArgumentException("Application cannot be created.");
-		} else if (this.state instanceof WaitlistState && this.appType == AppType.NEW && isProcessed()) {
+		} else if ((this.state instanceof WaitlistState || this.state instanceof ClosedState)
+				&& this.appType == AppType.NEW && isProcessed()) {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
 
