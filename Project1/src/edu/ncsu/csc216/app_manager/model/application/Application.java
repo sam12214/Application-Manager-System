@@ -643,6 +643,7 @@ public class Application {
 				}
 				state = refChkState;
 			} else if (c == CommandValue.REJECT) {
+				setReviewer(reviewer);
 				setResolution(Command.R_INTCOMPLETED);
 				state = closedState;
 			} else if (c == CommandValue.STANDBY) {
