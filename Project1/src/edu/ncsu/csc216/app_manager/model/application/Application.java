@@ -751,11 +751,13 @@ public class Application {
 				if (reviewer != null) {
 					setReviewer(reviewer);
 				}
+				setAppType(A_HIRED);
 				setResolution(Command.R_OFFERCOMPLETED);
 				state = closedState;
 			} else if (c == CommandValue.REJECT) {
 				setResolution(Command.R_OFFERCOMPLETED);
 				state = closedState;
+				setReviewer(reviewer);
 			} else {
 				throw new UnsupportedOperationException();
 			}
