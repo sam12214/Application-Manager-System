@@ -589,6 +589,7 @@ public class Application {
 				setResolution(Command.R_REVCOMPLETED);
 				state = closedState;
 			} else if (c == CommandValue.STANDBY) {
+				setReviewer(reviewerId);
 				setResolution(Command.R_REVCOMPLETED);
 				state = waitlistState;
 			} else {
