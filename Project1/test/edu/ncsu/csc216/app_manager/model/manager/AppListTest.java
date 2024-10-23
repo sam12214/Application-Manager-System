@@ -81,7 +81,12 @@ class AppListTest {
 	 */
 	@Test
 	public void testGetAppsByType() {
-		fail("Not yet implemented");
+		AppList list = new AppList();
+		List<Application> apps = AppReader.readAppsFromFile("test-files/app1.txt");
+		list.addApps(apps);
+		
+		List<Application> filteredApps = list.getAppsByType("New");
+		assertEquals(2, filteredApps.size());
 	}
 
 	/**
@@ -119,5 +124,6 @@ class AppListTest {
 		
 		assertEquals(6, list.getApps().size());
 	}
+	
 
 }

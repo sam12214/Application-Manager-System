@@ -161,8 +161,9 @@ public class Application {
 		}
 
 		setResolution(resolution);
-		
-		if(this.state instanceof ReviewState && this.appType == AppType.OLD && this.resolution != null) {
+
+		if ((this.state instanceof ReviewState || this.state instanceof InterviewState) && this.appType == AppType.OLD
+				&& this.resolution != null) {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
 
@@ -481,13 +482,12 @@ public class Application {
 	 */
 	@Override
 	public String toString() {
-		
+
 		String resolutionString = "";
-		if(resolution != null) {
+		if (resolution != null) {
 			resolutionString += getResolution();
 		}
-		
-		
+
 		return "*" + getAppId() + "," + getStateName() + "," + getAppType() + "," + getSummary() + "," + getReviewer()
 				+ "," + isProcessed() + "," + resolutionString + "\n" + getNotesString();
 	}
@@ -591,7 +591,6 @@ public class Application {
 		public void updateState(Command command) {
 			CommandValue c = command.getCommand();
 			String reviewerId = command.getReviewerId();
-			
 
 			if (c == CommandValue.ACCEPT) {
 				setReviewer(reviewerId);
