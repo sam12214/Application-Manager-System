@@ -465,7 +465,7 @@ public class Application {
 //			} else {
 //				notesString += "-" + notes.get(i) + "\n";
 //			}
-			notesString += "-" + notes.get(i) + "\n";
+			notesString += "\r-" + notes.get(i) + "\n";
 
 		}
 
@@ -483,7 +483,7 @@ public class Application {
 	public String toString() {
 
 		return "*" + getAppId() + "," + getStateName() + "," + getAppType() + "," + getSummary() + "," + getReviewer()
-				+ "," + isProcessed() + "," + getResolution() + "\r" + getNotesString();
+				+ "," + isProcessed() + "," + getResolution() + getNotesString();
 	}
 
 	/**
