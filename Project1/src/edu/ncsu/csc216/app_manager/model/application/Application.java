@@ -481,9 +481,15 @@ public class Application {
 	 */
 	@Override
 	public String toString() {
-
+		
+		String resolutionString = "";
+		if(resolution != null) {
+			resolutionString += getResolution();
+		}
+		
+		
 		return "*" + getAppId() + "," + getStateName() + "," + getAppType() + "," + getSummary() + "," + getReviewer()
-				+ "," + isProcessed() + "," + getResolution() + "\n" + getNotesString();
+				+ "," + isProcessed() + "," + resolutionString + "\n" + getNotesString();
 	}
 
 	/**
