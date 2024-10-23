@@ -460,12 +460,12 @@ public class Application {
 		String notesString = "";
 
 		for (int i = 0; i < notes.size(); i++) {
-//			if (i == notes.size() - 1) {
-//				notesString += "-" + notes.get(i);
-//			} else {
-//				notesString += "-" + notes.get(i) + "\n";
-//			}
-			notesString += "-" + notes.get(i) + "\n";
+			if (i == notes.size() - 1) {
+				notesString += "-" + notes.get(i);
+			} else {
+				notesString += "-" + notes.get(i) + "\n";
+			}
+//			notesString += "-" + notes.get(i) + "\n";
 
 		}
 
