@@ -159,8 +159,14 @@ public class Application {
 				throw new IllegalArgumentException("Application cannot be created.");
 			}
 		}
+		
 
 		setResolution(resolution);
+		
+		if(this.appType == AppType.NEW && this.resolution != Resolution.REVCOMPLETED) {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
+
 
 		if ((this.state instanceof ReviewState || this.state instanceof InterviewState) && this.appType == AppType.OLD
 				&& this.resolution != null) {
