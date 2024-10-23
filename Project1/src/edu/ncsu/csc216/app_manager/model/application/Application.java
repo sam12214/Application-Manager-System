@@ -166,6 +166,10 @@ public class Application {
 				&& this.resolution != null) {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
+		
+		if(this.state instanceof RefChkState && this.resolution == Resolution.REFCHKCOMPLETED) {
+			throw new IllegalArgumentException("Application cannot be created.");
+		}
 
 		if (this.resolution == Resolution.INTCOMPLETED && this.state instanceof WaitlistState
 				&& (reviewer == null || "".equals(reviewer))) {
@@ -187,6 +191,12 @@ public class Application {
 
 		/** TODO: error checking */
 		setProcessPaperwork(confirmed);
+		
+		if(this.state instanceof RefChkState) {
+			if(!isProcessed()) {
+				throw new IllegalArgumentException("Application cannot be created.");
+			}
+		}
 
 		setAppId(id);
 		setSummary(summary);
