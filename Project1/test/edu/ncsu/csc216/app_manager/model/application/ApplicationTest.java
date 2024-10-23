@@ -193,17 +193,17 @@ class ApplicationTest {
 		a.update(c2);
 
 		assertEquals(Application.WAITLIST_NAME, a.getStateName());
-		assertEquals("reviewer", a.getReviewer());
+		assertNull(a.getReviewer());
 
 		Command c3 = new Command(CommandValue.REOPEN, null, null, "note 4");
 
 		a.update(c3);
 
 		assertEquals(Application.REFCHK_NAME, a.getStateName());
-		assertEquals("reviewer", a.getReviewer());
+		assertNull(a.getReviewer());
 		assertTrue(a.isProcessed());
 
-		Command c4 = new Command(CommandValue.ACCEPT, a.getReviewer(), null, "note 5");
+		Command c4 = new Command(CommandValue.ACCEPT, "reviewer", null, "note 5");
 
 		a.update(c4);
 
