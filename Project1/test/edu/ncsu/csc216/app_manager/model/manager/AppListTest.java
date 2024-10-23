@@ -88,6 +88,16 @@ class AppListTest {
 		List<Application> filteredApps = list.getAppsByType("New");
 		assertEquals(2, filteredApps.size());
 	}
+	
+	@Test
+	public void testGetAppsByType2() {
+		AppList list = new AppList();
+		List<Application> apps = AppReader.readAppsFromFile("test-files/app2.txt");
+		list.addApps(apps);
+		
+		List<Application> filteredApps = list.getAppsByType("New");
+		assertEquals(2, filteredApps.size());
+	}
 
 	/**
 	 * Test method for
