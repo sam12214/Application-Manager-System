@@ -1,4 +1,2 @@
-*5,Interview,Old,Application summary,reviewer,false,null
--[Review] note 1
+*5,Interview,Old,Application summary,reviewer,false,null-[Review] note 1
 -[Interview] note 2
-
