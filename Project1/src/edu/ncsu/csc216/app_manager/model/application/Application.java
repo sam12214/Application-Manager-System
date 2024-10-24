@@ -492,13 +492,8 @@ public class Application {
 		if (resolution != null) {
 			resolutionString += getResolution();
 		}
-		
-		String reviewerString = "";
-		if (reviewer != null) {
-			reviewerString += getReviewer();
-		}
 
-		return "*" + getAppId() + "," + getStateName() + "," + getAppType() + "," + getSummary() + "," + reviewerString
+		return "*" + getAppId() + "," + getStateName() + "," + getAppType() + "," + getSummary() + "," + getReviewer()
 				+ "," + isProcessed() + "," + resolutionString + "\n" + getNotesString();
 	}
 
