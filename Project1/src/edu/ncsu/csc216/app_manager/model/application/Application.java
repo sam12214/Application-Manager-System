@@ -6,7 +6,6 @@ import edu.ncsu.csc216.app_manager.model.command.Command;
 import edu.ncsu.csc216.app_manager.model.command.Command.CommandValue;
 import edu.ncsu.csc216.app_manager.model.command.Command.Resolution;
 
-//TODO: update throws in state concrete classes for IAE
 
 /**
  * Represents and keeps track of information relating to applications. Holds

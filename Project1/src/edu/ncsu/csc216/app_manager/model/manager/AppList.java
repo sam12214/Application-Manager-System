@@ -25,7 +25,7 @@ public class AppList {
 
 	/**
 	 * Constructs a new AppList object. Instantiates the list of applications and
-	 * resets the counter to 0.
+	 * resets the counter to 1.
 	 */
 	public AppList() {
 		counter = 1;
@@ -46,31 +46,32 @@ public class AppList {
 	 */
 	public int addApp(AppType appType, String summary, String note) {
 		Application app = new Application(counter, appType, summary, note);
-		
+
 		addApp(app);
-		
-		int last  = this.apps.size() - 1;
+
+		int last = this.apps.size() - 1;
 		counter = this.apps.get(last).getAppId() + 1;
-		
+
 		return app.getAppId();
 	}
 
 	/**
-	 * Adds a collection of applications to the list. Applications are added in
-	 * sorted order by id and duplicates are ignored. Updates counter to the next
-	 * largest application id value.
+	 * Resets application list and adds a collection of applications to the list.
+	 * Applications are added in sorted order by id and duplicates are ignored by
+	 * using addApp helper method. Updates counter to the next largest application
+	 * id value.
 	 * 
 	 * @param apps the collection of applications to be added to the list
 	 */
 	public void addApps(List<Application> apps) {
 		this.apps = new ArrayList<Application>();
-		
+
 		for (int i = 0; i < apps.size(); i++) {
 			Application a = apps.get(i);
 			addApp(a);
 		}
-		
-		int last  = this.apps.size() - 1;
+
+		int last = this.apps.size() - 1;
 		counter = this.apps.get(last).getAppId() + 1;
 	}
 
@@ -97,16 +98,14 @@ public class AppList {
 
 			if (apps.size() == 0) {
 				apps.add(app);
-			} 
-			else {
+			} else {
 				for (int i = 0; i < apps.size(); i++) {
 					Application a = apps.get(i);
-					
-					if(app.getAppId() < a.getAppId()) {
+
+					if (app.getAppId() < a.getAppId()) {
 						apps.add(i, app);
 						break;
-					}
-					else if(app.getAppId() > a.getAppId() && i == apps.size() - 1) {
+					} else if (app.getAppId() > a.getAppId() && i == apps.size() - 1) {
 						apps.add(app);
 						break;
 					}
@@ -127,28 +126,29 @@ public class AppList {
 	}
 
 	/**
-	 * TODO
 	 * Returns a sublist from the list of applications based on specified
-	 * application type.
+	 * application type. If the specified type is null an IllegalArgumentException
+	 * is thrown.
 	 * 
 	 * @param type the specified type of application to filter the list by
 	 * @return a sublist filtered based on an application type
+	 * @throws IllegalArgumentException if specified type is null
 	 */
 	public List<Application> getAppsByType(String type) {
-		if(type == null) {
+		if (type == null) {
 			throw new IllegalArgumentException();
 		}
-		
+
 		List<Application> filteredList = new ArrayList<Application>();
-		
-		for(int i = 0; i < apps.size(); i++) {
+
+		for (int i = 0; i < apps.size(); i++) {
 			Application a = apps.get(i);
-			
-			if(a.getAppType().equals(type)) {
+
+			if (a.getAppType().equals(type)) {
 				filteredList.add(a);
 			}
 		}
-		
+
 		return filteredList;
 	}
 
@@ -160,10 +160,10 @@ public class AppList {
 	 * @return the Application with the specified id, otherwise null
 	 */
 	public Application getAppById(int id) {
-		for(int i = 0; i < apps.size(); i++) {
+		for (int i = 0; i < apps.size(); i++) {
 			Application a = apps.get(i);
-			
-			if(a.getAppId() == id) {
+
+			if (a.getAppId() == id) {
 				return a;
 			}
 		}
@@ -179,8 +179,8 @@ public class AppList {
 	 */
 	public void executeCommand(int id, Command command) {
 		Application a = getAppById(id);
-		
-		if(a != null) {
+
+		if (a != null) {
 			a.update(command);
 		}
 	}
@@ -192,10 +192,10 @@ public class AppList {
 	 * @param id the specified id of the application
 	 */
 	public void deleteAppById(int id) {
-		for(int i = 0; i < apps.size(); i++) {
+		for (int i = 0; i < apps.size(); i++) {
 			Application a = apps.get(i);
-			
-			if(a.getAppId() == id) {
+
+			if (a.getAppId() == id) {
 				apps.remove(i);
 			}
 		}

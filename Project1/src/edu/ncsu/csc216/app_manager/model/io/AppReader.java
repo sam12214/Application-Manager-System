@@ -9,7 +9,6 @@ import java.util.Scanner;
 
 import edu.ncsu.csc216.app_manager.model.application.Application;
 
-//TODO: update throws
 
 /**
  * Reads Applications from a text file and processes each Application by
@@ -34,7 +33,9 @@ public class AppReader {
 	 * @throws IllegalArgumentException with message "Unable to load file" if any
 	 *                                  errors occur when processing file. Also if
 	 *                                  any fields are invalid when creating
-	 *                                  Applications.
+	 *                                  Applications an IllegalArgumentException
+	 *                                  with message "Application cannot be
+	 *                                  created." is thrown.
 	 */
 	public static List<Application> readAppsFromFile(String fileName) {
 		try {
@@ -68,11 +69,16 @@ public class AppReader {
 	 * individually. Takes in a String that represents a single application and its
 	 * notes. Creates each Application object using the Application constructor. If
 	 * any fields of the Application is invalid an IllegalArgumentException is
-	 * thrown.
+	 * thrown or if a NoSuchElementException is thrown.
 	 * 
 	 * @param application String representing a single Application to be read
 	 * @return an single Application based on String input
-	 * @throws IllegalArgumentException if any fields of the Application are invalid
+	 * @throws IllegalArgumentException with message "Application cannot be
+	 *                                  created." if any fields of the Application
+	 *                                  are invalid. Also an
+	 *                                  IllegalArgumentException is thrown with
+	 *                                  message "Unable to load file." if a
+	 *                                  NoSuchElementException is thrown.
 	 */
 	private static Application processApp(String application) {
 		try {

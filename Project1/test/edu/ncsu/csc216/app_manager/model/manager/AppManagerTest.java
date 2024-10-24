@@ -105,6 +105,9 @@ class AppManagerTest {
 		assertEquals("Application summary", list[0][3]);
 	}
 	
+	/**
+	 * Tests executeCommand
+	 */
 	@Test
 	public void testExecuteCommand() {
 		AppManager m = AppManager.getInstance();
@@ -120,6 +123,9 @@ class AppManagerTest {
 		assertEquals("Interview", m.getAppById(1).getStateName());
 	}
 	
+	/**
+	 * Tests deleteAppById
+	 */
 	@Test
 	public void testDeleteAppById() {
 		AppManager m = AppManager.getInstance();
@@ -131,6 +137,9 @@ class AppManagerTest {
 		assertNull(m.getAppById(1));
 	}
 	
+	/**
+	 * Tests addAppToList
+	 */
 	@Test
 	public void testAddAppToList() {
 		AppManager m = AppManager.getInstance();

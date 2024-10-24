@@ -44,6 +44,9 @@ class AppReaderTest {
 
 	}
 	
+	/**
+	 * Tests invalid input for readAppsFromFile
+	 */
 	@Test
 	public void testInvalidReadAppsFromFile() {
 		assertThrows(IllegalArgumentException.class, () -> AppReader.readAppsFromFile("test-files/app3.txt"));

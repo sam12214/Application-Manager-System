@@ -176,6 +176,9 @@ class ApplicationTest {
 
 	}
 
+	/**
+	 * Tests ReviewC FSM pathway
+	 */
 	@Test
 	public void testReviewC() {
 		ArrayList<String> notes = new ArrayList<String>();
@@ -197,6 +200,9 @@ class ApplicationTest {
 		assertEquals("ReviewCompleted", a.getResolution());
 	}
 
+	/**
+	 * Tests InterviewA FSM pathway
+	 */
 	@Test
 	public void testInterviewA() {
 		ArrayList<String> notes = new ArrayList<String>();
@@ -219,6 +225,9 @@ class ApplicationTest {
 		assertTrue(a.isProcessed());
 	}
 
+	/**
+	 * Tests OfferA FSM pathway
+	 */
 	@Test
 	public void testOfferA() {
 		ArrayList<String> notes = new ArrayList<String>();
@@ -255,6 +264,9 @@ class ApplicationTest {
 
 	}
 
+	/**
+	 * Tests ClosedA FSM pathway
+	 */
 	@Test
 	public void testClosedA() {
 		ArrayList<String> notes = new ArrayList<String>();
@@ -278,6 +290,9 @@ class ApplicationTest {
 		assertEquals(Application.A_OLD, a.getAppType());
 	}
 
+	/**
+	 * Tests WaitlistB FSM pathway
+	 */
 	@Test
 	public void testWaitlistB() {
 		ArrayList<String> notes = new ArrayList<String>();
@@ -302,6 +317,9 @@ class ApplicationTest {
 		assertNull(a.getResolution());
 	}
 
+	/**
+	 * Tests ReferenceCheckB FSM pathway
+	 */
 	@Test
 	public void testReferenceCheckB() {
 		ArrayList<String> notes = new ArrayList<String>();

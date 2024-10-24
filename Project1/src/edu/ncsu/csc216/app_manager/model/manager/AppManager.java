@@ -31,7 +31,7 @@ public class AppManager {
 	private AppManager() {
 		appList = new AppList();
 	}
-	
+
 	/**
 	 * Returns the single instance of AppManager. If the instance has not been
 	 * instantiated yet it is instantiated.
@@ -39,7 +39,7 @@ public class AppManager {
 	 * @return the single instance of AppManager
 	 */
 	public static AppManager getInstance() {
-		if(singleton == null) {
+		if (singleton == null) {
 			singleton = new AppManager();
 		}
 		return singleton;
@@ -51,6 +51,7 @@ public class AppManager {
 	 * IllegalArgumentException if thrown.
 	 * 
 	 * @param fileName the specified file name to write to
+	 * @throws IllegalArgumentException if there are any errors writing to file.
 	 */
 	public void saveAppsToFile(String fileName) {
 		AppWriter.writeAppsToFile(fileName, appList.getApps());
@@ -62,11 +63,12 @@ public class AppManager {
 	 * or any fields are invalid when creating Application objects an
 	 * IllegalArgumentException is thrown.
 	 * 
-	 * @param fileName
+	 * @param fileName the specified file name to read from
+	 * @throws IllegalArgumentException if any errors occur when reading the file
 	 */
 	public void loadAppsFromFile(String fileName) {
 		List<Application> apps = AppReader.readAppsFromFile(fileName);
-		appList.addApps(apps); 
+		appList.addApps(apps);
 	}
 
 	/**
@@ -87,16 +89,16 @@ public class AppManager {
 	public Object[][] getAppListAsArray() {
 		List<Application> apps = appList.getApps();
 		Object[][] appListArray = new Object[apps.size()][4];
-		
-		for(int i = 0; i < apps.size(); i++) {
+
+		for (int i = 0; i < apps.size(); i++) {
 			Application a = apps.get(i);
-			
+
 			appListArray[i][0] = a.getAppId();
 			appListArray[i][1] = a.getStateName();
 			appListArray[i][2] = a.getAppType();
 			appListArray[i][3] = a.getSummary();
 		}
-		
+
 		return appListArray;
 	}
 
@@ -112,24 +114,24 @@ public class AppManager {
 	 * @throws IllegalArgumentException if appType is null
 	 */
 	public Object[][] getAppListAsArrayByAppType(String appType) {
-		if(appType == null) {
+		if (appType == null) {
 			throw new IllegalArgumentException();
 		}
-		
+
 		List<Application> apps = appList.getAppsByType(appType);
 		Object[][] appListArray = new Object[apps.size()][4];
-		
-		for(int i = 0; i < apps.size(); i++) {
+
+		for (int i = 0; i < apps.size(); i++) {
 			Application a = apps.get(i);
-			
+
 			appListArray[i][0] = a.getAppId();
 			appListArray[i][1] = a.getStateName();
 			appListArray[i][2] = a.getAppType();
 			appListArray[i][3] = a.getSummary();
 		}
-		
+
 		return appListArray;
-		
+
 	}
 
 	/**
