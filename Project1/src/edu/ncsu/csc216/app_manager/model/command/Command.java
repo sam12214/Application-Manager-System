@@ -40,8 +40,9 @@ public class Command {
 	 * Constructs a command object with information for the user command value, the
 	 * reviewer id, application resolution, and note. Not all fields need to have
 	 * information for all command values. If the CommandValue is null, reviewerID
-	 * is null when CommandValue is ACCEPT, resolution is null when CommandValue is
-	 * STANDBY or REJECT, or the note is null an IllegalArgumentException is thrown.
+	 * is null or empty when CommandValue is ACCEPT, resolution is null when
+	 * CommandValue is STANDBY or REJECT, or the note is null an
+	 * IllegalArgumentException is thrown.
 	 * 
 	 * @param c          the CommandValue representing the users actions on the
 	 *                   application
@@ -59,17 +60,17 @@ public class Command {
 			throw new IllegalArgumentException("Invalid information.");
 		}
 		if ((reviewerId == null || "".equals(reviewerId)) && c == CommandValue.ACCEPT) {
-			throw new IllegalArgumentException("Invalid information.");		
+			throw new IllegalArgumentException("Invalid information.");
 		}
 		if ((c == CommandValue.STANDBY || c == CommandValue.REJECT) && r == null) {
 			throw new IllegalArgumentException("Invalid information.");
 		}
-		
+
 		this.c = c;
 		this.reviewerId = reviewerId;
 		this.resolution = r;
 		this.note = note;
-		
+
 	}
 
 	/**

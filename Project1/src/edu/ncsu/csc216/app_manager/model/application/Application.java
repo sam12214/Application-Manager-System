@@ -128,7 +128,10 @@ public class Application {
 	 * type, summary, reviewer, whether or not to process paperwork, resolution, and
 	 * notes using private setter methods. This constructor should primarily be
 	 * using to read in file input where all information would be available. If any
-	 * fields are invalid an IllegalArgumentException is thrown.
+	 * fields are invalid an IllegalArgumentException is thrown. An
+	 * IllegalArgumentException is also thrown if an application's information in
+	 * general makes the application as a whole invalid. For example if the
+	 * application is in Interview state and is "New".
 	 * 
 	 * @param id         unique id of the application to set
 	 * @param state      state of the application to set
@@ -139,7 +142,9 @@ public class Application {
 	 * @param resolution resolution to set the application to
 	 * @param notes      list notes to add to the application
 	 * @throws IllegalArgumentException with message "Application cannot be
-	 *                                  created." if any fields are invalid.
+	 *                                  created." if any fields are invalid or if an
+	 *                                  application's information in general makes
+	 *                                  the application as a whole invalid.
 	 */
 	public Application(int id, String state, String appType, String summary, String reviewer, boolean confirmed,
 			String resolution, ArrayList<String> notes) {
@@ -194,7 +199,6 @@ public class Application {
 
 		setReviewer(reviewer);
 
-		/** TODO: error checking */
 		setProcessPaperwork(confirmed);
 
 		if (this.state instanceof RefChkState) {
@@ -234,7 +238,7 @@ public class Application {
 
 	/**
 	 * Sets the resolution of the application. Throws an IllegalArgumentException if
-	 * invalid (not null, ReviewCompleted, InterviewCompleted,
+	 * invalid (not null or empty, ReviewCompleted, InterviewCompleted,
 	 * ReferenceCheckCompleted, or OfferCompleted).
 	 * 
 	 * @param resolution the resolution to set application to
@@ -274,7 +278,7 @@ public class Application {
 
 	/**
 	 * Sets the application's type. Throws an IllegalArgumentException if input is
-	 * null or empty or invalid (not New or Old).
+	 * null or empty or invalid (not New, Old, or Hired).
 	 * 
 	 * @param appType the type to set the application to
 	 * @throws IllegalArgumentException with message "Application cannot be
@@ -394,19 +398,15 @@ public class Application {
 	 * @return String representing reviewer for an application
 	 */
 	public String getReviewer() {
-//		if(reviewer == null) {
-//			return "";
-//		}
 		return reviewer;
 	}
 
 	/**
-	 * Sets a reviewer id to an application. If empty an IllegalArgumentException is
-	 * thrown.
+	 * Sets a reviewer id to an application. If input is null or empty reviewer is
+	 * set to null.
 	 * 
 	 * @param reviewer the id of the reviewer assigned to the application
-	 * @throws IllegalArgumentException with message "Application cannot be
-	 *                                  created." if input is empty
+	 *
 	 */
 	private void setReviewer(String reviewer) {
 		if (reviewer == null || "".equals(reviewer)) {
@@ -414,9 +414,6 @@ public class Application {
 		} else {
 			this.reviewer = reviewer;
 		}
-//		else if (reviewer.equals("")) {
-//			throw new IllegalArgumentException("Application cannot be created.");
-//		}
 
 	}
 
@@ -430,16 +427,9 @@ public class Application {
 	}
 
 	/**
-	 * Sets whether or not application paperwork is being processed or not. If null
-	 * or true and if the application does not fit into the criteria: is old and the
-	 * application is accepted in the interview, reference check and offer states or
-	 * if an interview completed application in waitlist is reopened, an
-	 * IllegalArgumentException is thrown.
+	 * Sets whether or not application paperwork is being processed or not.
 	 * 
 	 * @param processPaperwork true or false value to set processPaperwork to
-	 * @throws IllegalArgumentException with message "Application cannot be
-	 *                                  created." if input is null or if true and
-	 *                                  application does not meet criteria above
 	 */
 	private void setProcessPaperwork(boolean processPaperwork) {
 		this.processPaperwork = processPaperwork;
@@ -481,11 +471,6 @@ public class Application {
 		String notesString = "";
 
 		for (int i = 0; i < notes.size(); i++) {
-//			if (i == notes.size() - 1) {
-//				notesString += "-" + notes.get(i);
-//			} else {
-//				notesString += "-" + notes.get(i) + "\n";
-//			}
 			notesString += "-" + notes.get(i) + "\n";
 
 		}
@@ -507,8 +492,13 @@ public class Application {
 		if (resolution != null) {
 			resolutionString += getResolution();
 		}
+		
+		String reviewerString = "";
+		if (resolution != null) {
+			reviewerString += getReviewer();
+		}
 
-		return "*" + getAppId() + "," + getStateName() + "," + getAppType() + "," + getSummary() + "," + getReviewer()
+		return "*" + getAppId() + "," + getStateName() + "," + getAppType() + "," + getSummary() + "," + reviewerString
 				+ "," + isProcessed() + "," + resolutionString + "\n" + getNotesString();
 	}
 
