@@ -481,7 +481,8 @@ public class Application {
 	/**
 	 * Returns a String representation of an application that aligns with the
 	 * correct file data format. Uses getNotesString() to correctly format notes
-	 * list.
+	 * list. If resolution is null it is represented as empty in the application
+	 * string.
 	 * 
 	 * @return a String representation of an application
 	 */
@@ -610,7 +611,7 @@ public class Application {
 				setResolution(Command.R_REVCOMPLETED);
 				state = waitlistState;
 			} else {
-				throw new UnsupportedOperationException();
+				throw new UnsupportedOperationException("Invalid information.");
 			}
 
 			addNote(command.getNote());
@@ -668,7 +669,7 @@ public class Application {
 				setResolution(Command.R_INTCOMPLETED);
 				state = waitlistState;
 			} else {
-				throw new UnsupportedOperationException();
+				throw new UnsupportedOperationException("Invalid information.");
 			}
 
 			addNote(command.getNote());
@@ -721,7 +722,7 @@ public class Application {
 				setResolution(Command.R_REFCHKCOMPLETED);
 				state = closedState;
 			} else {
-				throw new UnsupportedOperationException();
+				throw new UnsupportedOperationException("Invalid information.");
 			}
 
 			addNote(command.getNote());
@@ -775,7 +776,7 @@ public class Application {
 				state = closedState;
 				setReviewer(reviewer);
 			} else {
-				throw new UnsupportedOperationException();
+				throw new UnsupportedOperationException("Invalid information.");
 			}
 
 			addNote(command.getNote());
@@ -831,7 +832,7 @@ public class Application {
 					setResolution(null);
 				}
 			} else {
-				throw new UnsupportedOperationException();
+				throw new UnsupportedOperationException("Invalid information.");
 			}
 
 			addNote(command.getNote());
@@ -879,7 +880,7 @@ public class Application {
 					setResolution(null);
 				}
 			} else {
-				throw new UnsupportedOperationException();
+				throw new UnsupportedOperationException("Invalid information.");
 			}
 
 			addNote(command.getNote());
