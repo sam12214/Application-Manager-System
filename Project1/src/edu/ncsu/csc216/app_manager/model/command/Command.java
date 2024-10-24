@@ -46,7 +46,7 @@ public class Command {
 	 * 
 	 * @param c          the CommandValue representing the users actions on the
 	 *                   application
-	 * @param reviewerID the id of the reviewer assigned to the application
+	 * @param reviewerId the id of the reviewer assigned to the application
 	 * @param r          the resolution of the application
 	 * @param note       the note for the application at the current state
 	 * @throws IllegalArgumentException with message "Invalid information" if any
@@ -56,7 +56,7 @@ public class Command {
 		if (c == null) {
 			throw new IllegalArgumentException("Invalid information.");
 		}
-		if (note == null || note.equals("")) {
+		if (note == null || "".equals(note)) {
 			throw new IllegalArgumentException("Invalid information.");
 		}
 		if ((reviewerId == null || "".equals(reviewerId)) && c == CommandValue.ACCEPT) {
@@ -114,7 +114,18 @@ public class Command {
 	 * Contained in Command class.
 	 */
 	public enum CommandValue {
-		ACCEPT, REJECT, STANDBY, REOPEN
+		
+		/** Accept user action */
+		ACCEPT, 
+		
+		/** Reject user action */
+		REJECT, 
+		
+		/** Standby user action */
+		STANDBY, 
+		
+		/** Reopen user action */
+		REOPEN
 	}
 
 	/**
@@ -122,7 +133,18 @@ public class Command {
 	 * Contained in Command class.
 	 */
 	public enum Resolution {
-		REVCOMPLETED, INTCOMPLETED, REFCHKCOMPLETED, OFFERCOMPLETED
+		
+		/** Review completed resolution */
+		REVCOMPLETED, 
+		
+		/** Interview completed resolution */
+		INTCOMPLETED, 
+		
+		/** Reference check completed resolution */
+		REFCHKCOMPLETED, 
+		
+		/** Offer completed resolution */
+		OFFERCOMPLETED
 	}
 
 }

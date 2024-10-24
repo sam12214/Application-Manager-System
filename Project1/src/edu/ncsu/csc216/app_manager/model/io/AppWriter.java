@@ -21,7 +21,7 @@ public class AppWriter {
 	 * IllegalArgumentException is thrown.
 	 * 
 	 * @param fileName     the specified file name for writing to
-	 * @param applications the list of applications to write
+	 * @param apps the list of applications to write
 	 * @throws IllegalArgumentException with message "Unable to save file" if an
 	 *                                  error occur
 	 */

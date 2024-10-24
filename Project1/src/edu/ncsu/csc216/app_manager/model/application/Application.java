@@ -6,7 +6,6 @@ import edu.ncsu.csc216.app_manager.model.command.Command;
 import edu.ncsu.csc216.app_manager.model.command.Command.CommandValue;
 import edu.ncsu.csc216.app_manager.model.command.Command.Resolution;
 
-
 /**
  * Represents and keeps track of information relating to applications. Holds
  * information for application id, summary, reviewer, notes, resolution, state,
@@ -151,17 +150,15 @@ public class Application {
 
 		setAppType(appType);
 
-		if (this.state instanceof InterviewState || this.state instanceof RefChkState
-				|| this.state instanceof OfferState) {
-			if (this.appType == AppType.NEW) {
-				throw new IllegalArgumentException("Application cannot be created.");
-			}
+		if ((this.state instanceof InterviewState || this.state instanceof RefChkState
+				|| this.state instanceof OfferState) && this.appType == AppType.NEW) {
+			throw new IllegalArgumentException("Application cannot be created.");
 		}
 
-		if (this.state instanceof WaitlistState || this.state instanceof ClosedState) {
-			if (resolution == null || resolution.equals("")) {
-				throw new IllegalArgumentException("Application cannot be created.");
-			}
+		if ((this.state instanceof WaitlistState || this.state instanceof ClosedState)
+				&& (resolution == null || "".equals(resolution))) {
+			throw new IllegalArgumentException("Application cannot be created.");
+
 		}
 
 		setResolution(resolution);
@@ -190,10 +187,9 @@ public class Application {
 			if (reviewer == null || "".equals(reviewer)) {
 				throw new IllegalArgumentException("Application cannot be created.");
 			}
-		} else if (this.state instanceof ReviewState) {
-			if (!(reviewer == null || "".equals(reviewer))) {
-				throw new IllegalArgumentException("Application cannot be created.");
-			}
+		} else if (this.state instanceof ReviewState && !(reviewer == null || "".equals(reviewer))) {
+			throw new IllegalArgumentException("Application cannot be created.");
+
 		}
 
 		setReviewer(reviewer);
@@ -285,7 +281,7 @@ public class Application {
 	 *                                  invalid
 	 */
 	private void setAppType(String appType) {
-		if (appType == null || appType.equals("")) {
+		if (appType == null || "".equals(appType)) {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
 
@@ -320,7 +316,7 @@ public class Application {
 	 *                                  invalid
 	 */
 	private void setState(String state) {
-		if (state == null || state.equals("")) {
+		if (state == null || "".equals(state)) {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
 
@@ -384,7 +380,7 @@ public class Application {
 	 *                                  created." if input is null or empty
 	 */
 	private void setSummary(String summary) {
-		if (summary == null || summary.equals("")) {
+		if (summary == null || "".equals(summary)) {
 			throw new IllegalArgumentException("Application cannot be created.");
 		}
 
@@ -506,7 +502,7 @@ public class Application {
 	 * @throws IllegalArgumentException if note is empty of null
 	 */
 	private void addNote(String note) {
-		if (note == null || note.equals("")) {
+		if (note == null || "".equals(note)) {
 			throw new IllegalArgumentException();
 		}
 
@@ -539,7 +535,15 @@ public class Application {
 	 * Contained in Application class.
 	 */
 	public enum AppType {
-		NEW, OLD, HIRED
+		
+		/** New application */
+		NEW, 
+		
+		/** Old application */
+		OLD,
+		
+		/** Hired application */
+		HIRED
 	}
 
 	/**
@@ -651,20 +655,20 @@ public class Application {
 		@Override
 		public void updateState(Command command) {
 			CommandValue c = command.getCommand();
-			String reviewer = command.getReviewerId();
+			String newReviewer = command.getReviewerId();
 
 			if (c == CommandValue.ACCEPT) {
-				if (reviewer != null) {
-					setReviewer(reviewer);
+				if (newReviewer != null) {
+					setReviewer(newReviewer);
 				}
 				state = refChkState;
 				setProcessPaperwork(true);
 			} else if (c == CommandValue.REJECT) {
-				setReviewer(reviewer);
+				setReviewer(newReviewer);
 				setResolution(Command.R_INTCOMPLETED);
 				state = closedState;
 			} else if (c == CommandValue.STANDBY) {
-				setReviewer(reviewer);
+				setReviewer(newReviewer);
 				setResolution(Command.R_INTCOMPLETED);
 				state = waitlistState;
 			} else {
@@ -709,15 +713,15 @@ public class Application {
 		@Override
 		public void updateState(Command command) {
 			CommandValue c = command.getCommand();
-			String reviewer = command.getReviewerId();
+			String newReviewer = command.getReviewerId();
 
 			if (c == CommandValue.ACCEPT) {
-				if (reviewer != null) {
-					setReviewer(reviewer);
+				if (newReviewer != null) {
+					setReviewer(newReviewer);
 				}
 				state = offerState;
 			} else if (c == CommandValue.REJECT) {
-				setReviewer(reviewer);
+				setReviewer(newReviewer);
 				setResolution(Command.R_REFCHKCOMPLETED);
 				state = closedState;
 			} else {
@@ -761,11 +765,11 @@ public class Application {
 		@Override
 		public void updateState(Command command) {
 			CommandValue c = command.getCommand();
-			String reviewer = command.getReviewerId();
+			String newReviewer = command.getReviewerId();
 
 			if (c == CommandValue.ACCEPT) {
-				if (reviewer != null) {
-					setReviewer(reviewer);
+				if (newReviewer != null) {
+					setReviewer(newReviewer);
 				}
 				setAppType(A_HIRED);
 				setResolution(Command.R_OFFERCOMPLETED);
@@ -773,7 +777,7 @@ public class Application {
 			} else if (c == CommandValue.REJECT) {
 				setResolution(Command.R_OFFERCOMPLETED);
 				state = closedState;
-				setReviewer(reviewer);
+				setReviewer(newReviewer);
 			} else {
 				throw new UnsupportedOperationException("Invalid information.");
 			}
