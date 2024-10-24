@@ -494,7 +494,7 @@ public class Application {
 		}
 		
 		String reviewerString = "";
-		if (resolution != null) {
+		if (reviewer != null) {
 			reviewerString += getReviewer();
 		}
 
