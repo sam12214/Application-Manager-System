@@ -66,14 +66,6 @@ class AppManagerTest {
 		assertEquals(Application.CLOSED_NAME, a.getStateName());
 	}
 
-	/**
-	 * Test method for
-	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#createNewAppList()}.
-	 */
-	@Test
-	public void testCreateNewAppList() {
-		fail("Not yet implemented");
-	}
 
 	/**
 	 * Test method for
@@ -107,42 +99,6 @@ class AppManagerTest {
 		assertEquals(Application.INTERVIEW_NAME, list[0][1]);
 		assertEquals(Application.A_OLD, list[0][2]);
 		assertEquals("Application summary", list[0][3]);
-	}
-
-	/**
-	 * Test method for
-	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#getAppById(int)}.
-	 */
-	@Test
-	public void testGetAppById() {
-		fail("Not yet implemented");
-	}
-
-	/**
-	 * Test method for
-	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#executeCommand(int, edu.ncsu.csc216.app_manager.model.command.Command)}.
-	 */
-	@Test
-	public void testExecuteCommand() {
-		fail("Not yet implemented");
-	}
-
-	/**
-	 * Test method for
-	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#deleteAppById(int)}.
-	 */
-	@Test
-	public void testDeleteAppById() {
-		fail("Not yet implemented");
-	}
-
-	/**
-	 * Test method for
-	 * {@link edu.ncsu.csc216.app_manager.model.manager.AppManager#addAppToList(edu.ncsu.csc216.app_manager.model.application.Application.AppType, java.lang.String, java.lang.String)}.
-	 */
-	@Test
-	public void testAddAppToList() {
-		fail("Not yet implemented");
 	}
 
 	/**

@@ -29,7 +29,7 @@ class AppWriterTest {
 		
 		AppWriter.writeAppsToFile("test-files/actual_app1.txt", apps);
 		
-		checkFiles("test-files/app1.txt", "test-files/actual_app1.txt");
+		checkFiles("test-files/exp_app1.txt", "test-files/actual_app1.txt");
 	}
 	
 	/**
